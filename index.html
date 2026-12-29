@@ -115,15 +115,22 @@
               <li>
                 <span class="step-code">03</span>
                 <div>
-                  <span class="step-name">Homestead Critical Loads</span>
-                  <span class="step-note">Stack batteries + 12 kW hybrid inverter for storm autonomy</span>
+                  <span class="step-name">Homestead Core</span>
+                  <span class="step-note">Stack 25 kWh + 12 kW hybrid for storm autonomy</span>
                 </div>
               </li>
               <li>
                 <span class="step-code">04</span>
                 <div>
-                  <span class="step-name">Sovereign Whole-Home</span>
-                  <span class="step-note">We Energies net metering + rebates, or cut the cord 100%</span>
+                  <span class="step-name">Residential Max (20 kW)</span>
+                  <span class="step-note">Max out WI ≤ 20 kW net metering + $2,400 rebate</span>
+                </div>
+              </li>
+              <li class="step-ultra">
+                <span class="step-code">05 · ULTRA</span>
+                <div>
+                  <span class="step-name">Cyber Wizard (26+ kW)</span>
+                  <span class="step-note">Break past 20 kW · Sovereign microgrid &amp; 76+ kWh</span>
                 </div>
               </li>
             </ol>
@@ -576,11 +583,11 @@
                   <span>3. Current Monthly We Energies Electric Bill</span>
                   <span class="calc-readout" id="calc-bill-readout">$185 / mo</span>
                 </label>
-                <input type="range" id="calc-bill" min="60" max="500" step="5" value="185" />
+                <input type="range" id="calc-bill" min="60" max="1000" step="10" value="185" />
                 <div class="range-scale">
                   <span>$60/mo</span>
                   <span>Avg SE WI ~$150</span>
-                  <span>$500/mo</span>
+                  <span>$1,000/mo (Estate/Shop)</span>
                 </div>
               </div>
 
@@ -679,8 +686,9 @@
                   <select id="planner-goal" name="goal">
                     <option value="EV solar now, home loads later">EV solar now, home loads later</option>
                     <option value="Dolly cart now, full solar later">Dolly cart now, full solar later</option>
+                    <option value="Max out 20 kW residential solar">Max out 20 kW residential solar</option>
+                    <option value="Go Ultra (>20 kW sovereign microgrid)">Go Ultra (&gt;20 kW sovereign microgrid)</option>
                     <option value="100% off-grid independence">100% off-grid independence</option>
-                    <option value="Whole-home We Energies hybrid">Whole-home We Energies hybrid</option>
                   </select>
                 </div>
               </div>
@@ -740,8 +748,9 @@
             <ul>
               <li><a href="#packages">Tier 01 · The Spark Cart (Dolly Generator)</a></li>
               <li><a href="#packages">Tier 02 · The Woodland Charger (EV Solar)</a></li>
-              <li><a href="#packages">Tier 03 · The Homestead Core</a></li>
-              <li><a href="#packages">Tier 04 · The Sovereign Grid</a></li>
+              <li><a href="#packages">Tier 03 · The Homestead Core (8.4 kW)</a></li>
+              <li><a href="#packages">Tier 04 · The Residential Max (≤ 20 kW Cap)</a></li>
+              <li><a href="#packages">Tier 05 · The Cyber Wizard Ultra (26+ kW)</a></li>
             </ul>
           </div>
 

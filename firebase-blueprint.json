@@ -33,7 +33,7 @@
         "tierId": {
           "type": "string",
           "description": "Selected starting modular solar tier identifier.",
-          "pattern": "^(dolly|ev-solar|homestead|sovereign)$"
+          "pattern": "^(dolly|ev-solar|homestead|sovereign|arcane-ultra)$"
         },
         "tierName": {
           "type": "string",

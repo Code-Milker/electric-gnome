@@ -2,6 +2,7 @@ import dollyCartImg from '../assets/images/dolly-cart-fractal.jpg';
 import evCanopyImg from '../assets/images/ev-solar-canopy.jpg';
 import heroGnomesImg from '../assets/images/hero-electric-gnomes.jpg';
 import fractalWoodlandImg from '../assets/images/fractal-gnome-woodland.jpg';
+import ultraWizardImg from '../assets/images/ultra-cyber-wizard.jpg';
 
 /**
  * Electric Gnome — Modular Solar Catalog & SE Wisconsin Economic Constants
@@ -95,27 +96,27 @@ export const TIERS = [
     ],
     carryForward:
       '100% Carry-Forward: Choose UL 9540 certified batteries now if you plan to tie into your main house panel and We Energies later—or choose high-value non-certified batteries if you plan to expand purely off-grid. Every panel, cable, and battery stays in service.',
-    nextTierName: 'The Homestead Core (Critical Loads & Off-Grid)',
+    nextTierName: 'The Homestead Core (Critical Loads & Storm Hybrid)',
   },
   {
     id: 'homestead',
     code: 'Tier 03',
     name: 'The Homestead Core',
-    shortName: 'Critical Loads & Off-Grid',
+    shortName: 'Critical Loads Hybrid',
     tagline: 'Power your EV plus your home’s critical circuits—furnace, well, fridges, and office.',
     image: heroGnomesImg,
     imageAlt: 'Electric Gnomes wiring a multi-module solar battery and hybrid inverter system in the forest',
-    solarKw: 7.6,
+    solarKw: 8.4,
     batteryKwh: 25.6,
     inverterKw: 12.0,
-    priceOffgrid: 16800,
-    priceCertified: 19600,
+    priceOffgrid: 17200,
+    priceCertified: 19900,
     installNote: 'Automatic <10ms switchover · Eligible for Focus on Energy if grid-tied',
     gridRebateEligible: true,
     summary:
       'Expand your existing array and stack up to 25.6 kWh of 48V batteries paired with a 12 kW split-phase hybrid inverter and critical-loads subpanel. Run your home’s essentials on sunshine day and night, shave We Energies 30¢/kWh peak rates, keep your EV fueled, and sail through multi-day Wisconsin blizzards without blinking.',
     included: [
-      '7.6 kW high-efficiency bifacial solar array (cold-weather rated)',
+      '8.4 kW high-efficiency bifacial solar array (cold-weather rated)',
       '25.6 kWh stackable 48V LiFePO4 battery cabinet (5× modules)',
       '12 kW split-phase 120/240V hybrid inverter w/ 200A pass-through',
       'Dedicated critical-loads transfer panel (furnace, well, fridge, EV, office)',
@@ -129,41 +130,76 @@ export const TIERS = [
     ],
     carryForward:
       '100% Carry-Forward: Already own The Spark Cart or Woodland Charger? We credit 100% of your working panels and batteries right into The Homestead Core—you only pay for the new modules, inverter upgrade, and panel tie-in.',
-    nextTierName: 'The Sovereign Grid (Whole-Home Hybrid / Full Off-Grid)',
+    nextTierName: 'The Residential Max (20 kW Wisconsin Ceiling)',
   },
   {
     id: 'sovereign',
     code: 'Tier 04',
-    name: 'The Sovereign Grid',
-    shortName: 'Whole-Home Independence',
-    tagline: 'Full-property solar + deep battery reserve—grid-tied with rebates or 100% off-grid.',
+    name: 'The Residential Max',
+    shortName: '20 kW Residential Cap',
+    tagline: 'Maxes out Wisconsin’s streamlined ≤ 20 kW residential net-metering sweet spot.',
     image: fractalWoodlandImg,
-    imageAlt: 'Electric Gnome calibrating a toroidal copper hybrid inverter surrounded by golden fractal energy',
-    solarKw: 12.4,
+    imageAlt: 'Electric Gnome calibrating a toroidal copper hybrid inverter surrounded by vibrant fractal energy',
+    solarKw: 19.6,
     batteryKwh: 45.0,
-    inverterKw: 18.0,
-    priceOffgrid: 25900,
-    priceCertified: 29800,
-    installNote: 'Full We Energies interconnect & Focus on Energy rebate paperwork handled',
+    inverterKw: 19.2,
+    priceOffgrid: 33800,
+    priceCertified: 38600,
+    installNote: 'Engineered right up to Wisconsin’s ≤ 20 kW Category 1 residential cap (zero standby fees)',
     gridRebateEligible: true,
     summary:
-      'Complete energy autonomy for Southeast Wisconsin homes, hobby farms, and workshops. Run central A/C, cold-climate heat pumps, dual EV chargers, and every breaker in your 200A main panel. Interconnect on the UL-certified track to capture Focus on Energy cash rebates and net metering—or cut the utility cord altogether on the high-capacity off-grid track.',
+      'Hit the maximum residential envelope under Wisconsin PSC 119 / We Energies Category 1 (≤ 20 kW) rules—full streamlined residential net metering with zero standby charges and the maximum $2,400 Focus on Energy rebate. Run an entire 200A all-electric home, cold-climate heat pumps, dual EV chargers, and central A/C on sunshine, backed by 45 kWh of heated 48V storage.',
     included: [
-      '12.4 kW bifacial solar array (snow-shedding tilt & winter albedo boost)',
-      '45 kWh heated 48V LiFePO4 battery bank (expandable to 90+ kWh)',
-      '18 kW continuous split-phase hybrid inverter (dual-inverter capable)',
-      'Full 200A whole-home backup + generator auto-start port',
-      'Complete Wisconsin permitting, Focus on Energy reservation & We Energies interconnect (Certified track)',
+      '19.6 kW bifacial solar array (snow-shedding tilt & winter albedo boost)',
+      '45 kWh heated 48V LiFePO4 battery bank (9× rack modules)',
+      '19.2 kW continuous split-phase hybrid inverter capacity (200A pass-through)',
+      'Full 200A whole-home backup + smart circuit load orchestration',
+      'Complete Wisconsin permitting, Focus on Energy reservation & We Energies ≤ 20 kW interconnect (Certified track)',
     ],
     bestFor: [
+      'All-electric SE Wisconsin homes with cold-climate heat pumps & two EVs',
+      'Maximizing streamlined We Energies ≤ 20 kW net metering & $2,400 cash rebates',
       'Eliminating electricity, gasoline, and propane/oil bills almost completely',
-      'All-electric homes with cold-climate heat pumps & two EVs',
-      'Locking in energy costs for 20+ years against utility rate volatility',
-      'Zero compromises: whole-home power whether the grid is up or down',
+      'Whole-home storm autonomy with room to expand past 20 kW later',
     ],
     carryForward:
-      'Built to Outlast Lock-In: Because every battery uses open 48V architecture and standard MC4 solar strings, adding a sixth battery in 2030 or replacing a single component in 2038 takes hours—not a $30,000 proprietary rip-and-replace.',
-    nextTierName: 'Infinite Modular Expansion (Add 5 kWh / 2 kW Blocks Anytime)',
+      'Zero Dead Ends: Every battery module, string, and inverter bus in The Residential Max is parallel-ready—if you ever add a heated shop, barn, guest house, or home compute cluster, you can bolt straight into Tier 05 Ultra.',
+    nextTierName: 'The Cyber Wizard Ultra (26+ kW Sovereign Microgrid)',
+  },
+  {
+    id: 'arcane-ultra',
+    code: 'Tier 05 · ULTRA',
+    name: 'The Cyber Wizard Ultra',
+    shortName: '24+ kW Sovereign Microgrid',
+    tagline: 'Shatter the 20 kW residential ceiling—your own private 26+ kW solar substation & microgrid.',
+    image: ultraWizardImg,
+    imageAlt: 'Cyber-wizard Electric Gnome in glowing emerald goggles conducting fractal energy above a triple-stack modular microgrid and solar array',
+    solarKw: 26.4,
+    batteryKwh: 76.8,
+    inverterKw: 28.0,
+    priceOffgrid: 47500,
+    priceCertified: 54200,
+    installNote: '> 20 kW Ultra Class · Parallel dual/triple hybrid towers · Pure off-grid or export-limited microgrid',
+    gridRebateEligible: true,
+    isUltra: true,
+    summary:
+      'Built for estates, hobby farms, heavy workshops, multi-EV fleets, and home AI/compute labs that blow past the standard 20 kW residential ceiling. The Cyber Wizard Ultra stacks parallel hybrid inverters (28 kW+ continuous, 50+ kW surge) with 76.8 kWh+ of heated LiFePO4 battery towers and 26.4+ kW of ground-mount or barn-roof bifacial glass—deployable as a pure off-grid sovereign microgrid, zero-export powerhouse, or full Category 2 utility-interconnected system.',
+    included: [
+      '26.4 kW+ bifacial ground-mount, carport & roof solar array (scales to 40–60+ kW)',
+      '76.8 kWh heated 48V LiFePO4 server-rack tower bank (15× modules, expandable to 150+ kWh)',
+      '28 kW+ stacked parallel split-phase hybrid inverters (400A service / heavy motor start capable)',
+      'Open local telemetry & automated load wizardry (EV fleet, heat pumps, welders, home compute racks)',
+      'Auto-start backup generator integration + optional zero-export or We Energies CGS-NM (> 20 kW) engineering',
+    ],
+    bestFor: [
+      'Large SE Wisconsin properties, hobby farms, heated barns, and 400A estates',
+      'Heavy-load workshops (welders, CNCs, compressors) & multi-EV households',
+      'Home AI/compute racks & off-grid builders who want total utility sovereignty',
+      'Going way beyond 20 kW without waiting on commercial-style utility bottlenecks',
+    ],
+    carryForward:
+      'Infinite Fractal Scaling: Because it runs on the exact same open 48V bus and standard MC4 solar architecture as Tier 01 through Tier 04, every single watt you ever bought from Electric Gnome plugs straight into The Cyber Wizard Ultra—and you can keep bolting on new 5 kW / 15 kWh wings forever.',
+    nextTierName: 'Custom Multi-Building Estate & Commercial Microgrids (40–100+ kW)',
   },
 ];
 
@@ -171,7 +207,7 @@ export const BATTERY_TRACKS = {
   certified: {
     id: 'certified',
     tag: 'Track A · On-Grid Upgrade Path',
-    title: 'UL-Certified Grid-Ready Batteries',
+    title: 'UL-Certified Batteries',
     subtitle: 'UL 9540 / UL 9540A / UL 1973 Listed',
     costPerKwh: '~$360–$410 / kWh',
     bestPath: 'Future We Energies Interconnect & Rebates',

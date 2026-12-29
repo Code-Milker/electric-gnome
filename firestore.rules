@@ -7,7 +7,7 @@ rules_version = '2';
 //   name: string (required, size 1..100)
 //   contact: string (required, size 1..150)
 //   county: string (required, one of 7 SE Wisconsin counties, size 1..40)
-//   tierId: string (required, enum: dolly | ev-solar | homestead | sovereign)
+//   tierId: string (required, enum: dolly | ev-solar | homestead | sovereign | arcane-ultra)
 //   tierName: string (required, size 1..60)
 //   track: string (required, enum: certified | offgrid)
 //   goal: string (required, size 1..120)
@@ -95,7 +95,7 @@ service cloud.firestore {
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
         && data.contact is string && data.contact.size() >= 1 && data.contact.size() <= 150
         && isValidCounty(data.county)
-        && data.tierId is string && data.tierId in ['dolly', 'ev-solar', 'homestead', 'sovereign']
+        && data.tierId is string && data.tierId in ['dolly', 'ev-solar', 'homestead', 'sovereign', 'arcane-ultra']
         && data.tierName is string && data.tierName.size() >= 1 && data.tierName.size() <= 60
         && data.track is string && data.track in ['certified', 'offgrid']
         && data.goal is string && data.goal.size() >= 1 && data.goal.size() <= 120

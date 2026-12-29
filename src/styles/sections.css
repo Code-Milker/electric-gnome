@@ -230,16 +230,27 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem 1.35rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem 1.15rem;
 }
 
 .hero-ladder-grid li {
   display: grid;
-  grid-template-columns: 1.9rem 1fr;
-  gap: 0.65rem;
+  grid-template-columns: 1.85rem 1fr;
+  gap: 0.55rem;
   align-items: baseline;
   min-width: 0;
+}
+
+.hero-ladder-grid li.step-ultra {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid rgba(255, 202, 71, 0.55);
+}
+
+.hero-ladder-grid li.step-ultra .step-code {
+  color: var(--amber-300);
 }
 
 .step-code {
@@ -301,9 +312,9 @@
    ===================== */
 .tier-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.75rem;
 }
 
 .tier-tab {
@@ -312,7 +323,7 @@
   color: var(--ink-dark);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.2rem;
+  padding: 1.05rem 1rem;
   cursor: pointer;
   transition:
     border-color var(--dur-fast) var(--ease-out),
@@ -321,6 +332,17 @@
     background-color var(--dur-fast) var(--ease-out);
   position: relative;
   box-shadow: var(--shadow-md);
+  min-width: 0;
+}
+
+.tier-tab[data-tier-id='arcane-ultra'] {
+  border-color: rgba(25, 140, 78, 0.55);
+  background: linear-gradient(155deg, #fffdf8 0%, #eef9f2 100%);
+}
+
+.tier-tab[data-tier-id='arcane-ultra'].is-active {
+  background: linear-gradient(155deg, #0b2217 0%, #143927 100%);
+  border-color: var(--amber-300);
 }
 
 .tier-tab:hover {
@@ -1566,17 +1588,31 @@ input[type='range'] {
   min-width: 0;
 }
 
+#calc-tier-group .calc-option:last-child {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 202, 71, 0.38);
+}
+
 /* =====================
    RESPONSIVE BREAKPOINTS
    ===================== */
+@media (max-width: 1120px) {
+  .hero-ladder-grid,
+  .tier-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-ladder-grid li.step-ultra,
+  .tier-tab[data-tier-id='arcane-ultra'] {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-stage,
   .techne-split-card {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-ladder-grid,
-  .hero-spec-strip,
-  .tier-tabs {
+  .hero-spec-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tier-stage,
