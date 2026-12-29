@@ -46,30 +46,31 @@ export function initTierExplorer({ onSelectForCalculator }) {
     stageEl.innerHTML = `
       <div class="tier-media ${tier.isUltra ? 'is-ultra' : ''}">
         <div class="tier-bubble-header">
-          <div class="tier-bubble-specs">
-            <span class="spec-chip is-primary">${tier.isUltra ? '24+ kW → ???' : `${tier.solarKw} kW Solar`}</span>
-            <span class="spec-chip">${tier.isUltra ? '76.8+ kWh 48V' : `${tier.batteryKwh} kWh 48V`}</span>
-            <span class="spec-chip">${tier.isUltra ? '28+ kW Inv' : `${tier.inverterKw} kW Inv`}</span>
+          <div class="tier-bubble-main">
+            <div class="tier-bubble-title-group">
+              <span class="mono tier-bubble-kicker">${tier.code} · ${tier.shortName}</span>
+              <h3 class="tier-bubble-name">${tier.name}</h3>
+            </div>
+            <div class="tier-bubble-price-group">
+              <span class="tier-bubble-price">${priceLabel}</span>
+              <span class="tier-bubble-price-sub">${tier.isUltra ? 'Scale to ???' : 'Off-Grid – UL-Cert'}</span>
+            </div>
           </div>
           <p class="tier-bubble-note">${tier.bubbleNote || tier.installNote}</p>
         </div>
+
         <img src="${tier.image}" alt="${tier.imageAlt}" loading="lazy" />
+
+        <div class="tier-bottom-pills" aria-label="System hardware capacity">
+          <span class="spec-chip is-primary">${tier.isUltra ? '24+ kW → ???' : `${tier.solarKw} kW Solar`}</span>
+          <span class="spec-chip">${tier.isUltra ? '76.8+ kWh 48V' : `${tier.batteryKwh} kWh 48V`}</span>
+          <span class="spec-chip">${tier.isUltra ? '28+ kW Inv' : `${tier.inverterKw} kW Inv`}</span>
+        </div>
       </div>
 
       <div class="tier-body">
         <div>
-          <div class="tier-head-row">
-            <div>
-              <span class="eyebrow" style="margin-bottom: 0.45rem;">${tier.code} · ${tier.shortName}</span>
-              <h3>${tier.name}</h3>
-            </div>
-            <div class="tier-price-block">
-              <span class="tier-price-big">${priceLabel}</span>
-              <span class="tier-price-sub">${priceSubLabel}</span>
-            </div>
-          </div>
-
-          <div class="tier-outcome-box">
+          <div class="tier-outcome-box" style="margin-top: 0;">
             <div class="tier-outcome-head">
               <span class="tier-outcome-pill">${tier.outcomeBadge}</span>
               <span class="mono tier-outcome-role">${tier.gridRole}</span>
