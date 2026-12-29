@@ -7,6 +7,7 @@ import { initTierExplorer } from './components/tierExplorer.js';
 import { initBatteryTrackSelector } from './components/batteryTrack.js';
 import { initSavingsCalculator } from './components/savingsCalc.js';
 import { initIntakeForm } from './components/intakeForm.js';
+import { initTurnkeyCarousel } from './components/turnkeyCarousel.js';
 
 function initNavigation() {
   const header = document.getElementById('site-header');
@@ -39,6 +40,7 @@ function initNavigation() {
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initFractalCanvas('hero-fractal-canvas');
+  initTurnkeyCarousel();
 
   const planner = initIntakeForm();
   const calculator = initSavingsCalculator({

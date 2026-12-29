@@ -39,7 +39,7 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
         data-calc-tier="${tier.id}"
       >
         <strong>${tier.name}</strong>
-        <span>${tier.solarKw} kW · ${tier.batteryKwh} kWh</span>
+        <span>${tier.calcSubDisplay || `${tier.solarKw} kW · ${tier.batteryKwh} kWh`}</span>
       </button>
     `
     ).join('');
@@ -225,19 +225,23 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
 
       <div class="calc-headline-numbers">
         <div class="calc-kpi">
-          <span class="calc-kpi-label">Est. Net Installed Cost</span>
-          <span class="calc-kpi-val">${usd.format(r.netCost)}</span>
+          <span class="calc-kpi-label">${r.tier.isUltra ? 'Est. Starting Net Cost' : 'Est. Net Installed Cost'}</span>
+          <span class="calc-kpi-val">${r.tier.isUltra ? `${usd.format(r.netCost)} – ???` : usd.format(r.netCost)}</span>
         </div>
         <div class="calc-kpi is-accent">
-          <span class="calc-kpi-label">Est. Year-1 Savings</span>
-          <span class="calc-kpi-val">${usd.format(r.year1TotalSavings)}/yr</span>
+          <span class="calc-kpi-label">${r.tier.isUltra ? 'Est. Year-1 Savings (24 kW Base)' : 'Est. Year-1 Savings'}</span>
+          <span class="calc-kpi-val">${usd.format(r.year1TotalSavings)}${r.tier.isUltra ? '+' : ''}/yr</span>
         </div>
       </div>
 
       <ul class="calc-ledger">
         <li>
-          <span>Base modular system (${r.tier.solarKw} kW / ${r.tier.batteryKwh} kWh)</span>
-          <span class="val">${usd.format(r.baseCost)}</span>
+          <span>${
+            r.tier.isUltra
+              ? `Starting baseline (${r.tier.solarKw} kW / ${r.tier.batteryKwh} kWh — scale as big as you want)`
+              : `Base modular system (${r.tier.solarKw} kW / ${r.tier.batteryKwh} kWh)`
+          }</span>
+          <span class="val">${r.tier.isUltra ? `${usd.format(r.baseCost)} – ???` : usd.format(r.baseCost)}</span>
         </li>
         <li>
           <span>WI Focus on Energy rebate (2026)</span>
@@ -251,7 +255,7 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
         </li>
         <li>
           <span>Est. SE Wisconsin solar production</span>
-          <span class="val">${num.format(r.annualSolarKwh)} kWh / yr</span>
+          <span class="val">${num.format(r.annualSolarKwh)}${r.tier.isUltra ? '+' : ''} kWh / yr</span>
         </li>
         <li>
           <span>Solar EV driving offset (${num.format(r.solarEvMiles)} mi/yr)</span>

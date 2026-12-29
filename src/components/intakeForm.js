@@ -90,12 +90,15 @@ export function initIntakeForm() {
     if (!pipelineSummaryEl) return;
     const tier = TIERS.find((t) => t.id === tierSelect.value) || TIERS[1];
     const trackShort = trackSelect.value === 'certified' ? 'UL-Certified (Grid-Ready)' : 'Off-Grid Value';
+    const costLabel = tier.isUltra
+      ? `${usd.format(estimateState.estimatedNetCost)}–???`
+      : `${usd.format(estimateState.estimatedNetCost)} net`;
     pipelineSummaryEl.innerHTML = `
       <span class="pipe-pill"><strong>${escapeHtml(tier.code)}</strong> · ${escapeHtml(tier.name)}</span>
       <span class="pipe-sep">→</span>
       <span class="pipe-pill">${escapeHtml(trackShort)}</span>
       <span class="pipe-sep">→</span>
-      <span class="pipe-pill is-accent">${usd.format(estimateState.estimatedNetCost)} net · ${usd.format(estimateState.estimatedYear1Savings)}/yr saved</span>
+      <span class="pipe-pill is-accent">${costLabel} · ${usd.format(estimateState.estimatedYear1Savings)}+/yr saved</span>
     `;
   }
 

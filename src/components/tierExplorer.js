@@ -29,7 +29,7 @@ export function initTierExplorer({ onSelectForCalculator }) {
         >
           <span class="tier-tab-num">${tier.code}</span>
           <span class="tier-tab-name">${tier.name}</span>
-          <span class="tier-tab-price">From ${usd.format(tier.priceOffgrid)} · ${tier.solarKw} kW</span>
+          <span class="tier-tab-price">${tier.tabMeta || `From ${usd.format(tier.priceOffgrid)} · ${tier.solarKw} kW`}</span>
         </button>
       `;
     }).join('');
@@ -37,16 +37,22 @@ export function initTierExplorer({ onSelectForCalculator }) {
 
   function renderStage() {
     const tier = TIERS.find((t) => t.id === activeId) || TIERS[0];
+    const solarLabel = tier.solarDisplay || `${tier.solarKw} kW`;
+    const batteryLabel = tier.batteryDisplay || `${tier.batteryKwh} kWh`;
+    const inverterLabel = tier.inverterDisplay || `${tier.inverterKw} kW`;
+    const priceLabel = tier.priceDisplay || `${usd.format(tier.priceOffgrid)} – ${usd.format(tier.priceCertified)}`;
+    const priceSubLabel = tier.priceSubDisplay || 'Off-Grid vs. UL-Certified Battery Track';
+
     stageEl.innerHTML = `
       <div class="tier-media">
         <img src="${tier.image}" alt="${tier.imageAlt}" loading="lazy" />
         <div class="tier-media-caption">
           <div class="tier-media-specs">
-            <span>${tier.solarKw} kW SOLAR</span>
+            <span>${solarLabel} SOLAR</span>
             <span>·</span>
-            <span>${tier.batteryKwh} kWh 48V STORAGE</span>
+            <span>${batteryLabel} 48V STORAGE</span>
             <span>·</span>
-            <span>${tier.inverterKw} kW INVERTER</span>
+            <span>${inverterLabel} INVERTER</span>
           </div>
           <p class="tier-media-note">${tier.installNote}</p>
         </div>
@@ -60,8 +66,8 @@ export function initTierExplorer({ onSelectForCalculator }) {
               <h3>${tier.name}</h3>
             </div>
             <div class="tier-price-block">
-              <span class="tier-price-big">${usd.format(tier.priceOffgrid)} – ${usd.format(tier.priceCertified)}</span>
-              <span class="tier-price-sub">Off-Grid vs. UL-Certified Battery Track</span>
+              <span class="tier-price-big">${priceLabel}</span>
+              <span class="tier-price-sub">${priceSubLabel}</span>
             </div>
           </div>
 
@@ -126,7 +132,7 @@ export function initTierExplorer({ onSelectForCalculator }) {
           class="outcome-card ${isActive ? 'is-active' : ''} ${tier.isUltra ? 'is-ultra' : ''}"
           data-outcome-tier="${tier.id}"
         >
-          <span class="mono outcome-code">${tier.code} · ${tier.solarKw} kW</span>
+          <span class="mono outcome-code">${tier.code} · ${tier.solarDisplay || `${tier.solarKw} kW`}</span>
           <strong class="outcome-title">${tier.outcomeBadge}</strong>
           <span class="outcome-desc">${tier.coverageGist}</span>
           <span class="mono outcome-role">${tier.gridRole}</span>
