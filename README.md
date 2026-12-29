@@ -22,17 +22,20 @@ npm run dev
 
 Then open the local URL printed in your terminal (default: `http://localhost:5173`).
 
-### Build for Production
+### Build & Run Production Server
 
 ```bash
 npm run build
-npm run preview
+npm start
 ```
 
 ## Project Structure
 
 - `index.html` — Page structure, semantic sections, SEO metadata
+- `server.js` — Node.js Express server serving the Vite production build (`dist/`) on `$PORT`
 - `src/data/catalog.js` — Modular tiers, hardware carry-forward map, certified vs. off-grid battery tracks, SE Wisconsin utility & rebate constants (edit pricing and specs here)
+- `src/lib/firebase.js` — Firebase Web SDK client setup, Google Sign-In helper, and structured Firestore error handling
 - `src/styles/` — Handcrafted Vanilla CSS design system (`tokens.css`, `base.css`, `sections.css`)
-- `src/components/` — Interactive tier upgrade explorer, battery track comparator, SE Wisconsin savings calculator, subtle fractal ambient overlay, and pre-filled build planner
+- `src/components/` — Interactive tier upgrade explorer, battery track comparator, SE Wisconsin savings calculator, subtle fractal ambient overlay, and saved build sheet planner
 - `src/assets/images/` — Bespoke techne-fractal Electric Gnome woodland illustrations
+- `firestore.rules` & `firebase-blueprint.json` — Owner-scoped Firestore security rules and data model schema

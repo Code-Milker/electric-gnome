@@ -1,0 +1,133 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection buildSheets (ID: auto-generated) -> fields:
+//   ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//   ownerEmail: string (required, immutable, verified auth email or '', size <= 150)
+//   name: string (required, size 1..100)
+//   contact: string (required, size 1..150)
+//   county: string (required, one of 7 SE Wisconsin counties, size 1..40)
+//   tierId: string (required, enum: dolly | ev-solar | homestead | sovereign)
+//   tierName: string (required, size 1..60)
+//   track: string (required, enum: certified | offgrid)
+//   goal: string (required, size 1..120)
+//   notes: string (required, size <= 1000)
+//   estimatedNetCost: number (required, 0..250000)
+//   estimatedYear1Savings: number (required, 0..50000)
+//   status: string (required, immutable for client updates, initial 'submitted', enum: submitted | scheduled | quoted)
+//   createdAt: timestamp (required, immutable, == request.time on create)
+//   updatedAt: timestamp (required, == request.time on write)
+//
+// Access Matrix:
+// Collection buildSheets ->
+//   get, list: authenticated owner only (resource.data.ownerId == request.auth.uid)
+//   create: authenticated owner only (request.resource.data.ownerId == request.auth.uid, status == 'submitted')
+//   update: authenticated owner only -> mutable fields: name, contact, county, tierId, tierName, track, goal, notes, estimatedNetCost, estimatedYear1Savings, updatedAt
+//   delete: authenticated owner only (resource.data.ownerId == request.auth.uid)
+// All other collections/paths -> denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidCounty(county) {
+      return county is string && county in [
+        'Milwaukee County',
+        'Waukesha County',
+        'Racine County',
+        'Kenosha County',
+        'Ozaukee County',
+        'Washington County',
+        'Walworth County'
+      ];
+    }
+
+    function isValidOwnerEmail(email) {
+      return email is string
+        && email.size() <= 150
+        && (
+          email == ''
+          || (request.auth.token.email_verified == true && email == request.auth.token.email)
+        );
+    }
+
+    function isValidBuildSheet(data) {
+      let allowed = [
+        'ownerId',
+        'ownerEmail',
+        'name',
+        'contact',
+        'county',
+        'tierId',
+        'tierName',
+        'track',
+        'goal',
+        'notes',
+        'estimatedNetCost',
+        'estimatedYear1Savings',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return hasRequiredFields(allowed)
+        && hasOnlyAllowedFields(allowed)
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerEmail is string && data.ownerEmail.size() <= 150
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.contact is string && data.contact.size() >= 1 && data.contact.size() <= 150
+        && isValidCounty(data.county)
+        && data.tierId is string && data.tierId in ['dolly', 'ev-solar', 'homestead', 'sovereign']
+        && data.tierName is string && data.tierName.size() >= 1 && data.tierName.size() <= 60
+        && data.track is string && data.track in ['certified', 'offgrid']
+        && data.goal is string && data.goal.size() >= 1 && data.goal.size() <= 120
+        && data.notes is string && data.notes.size() <= 1000
+        && data.estimatedNetCost is number && data.estimatedNetCost >= 0 && data.estimatedNetCost <= 250000
+        && data.estimatedYear1Savings is number && data.estimatedYear1Savings >= 0 && data.estimatedYear1Savings <= 50000
+        && data.status is string && data.status in ['submitted', 'scheduled', 'quoted']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /buildSheets/{sheetId} {
+      allow get, list: if isDocOwner();
+
+      allow create: if isAuthenticated()
+        && isValidBuildSheet(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidOwnerEmail(request.resource.data.ownerEmail)
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isDocOwner()
+        && isValidBuildSheet(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'ownerEmail', 'status', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isDocOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

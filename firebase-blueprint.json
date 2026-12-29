@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "BuildSheet": {
+      "title": "Modular Solar Build Sheet",
+      "description": "A Southeast Wisconsin homeowner's saved Electric Gnome modular solar plan and consultation request.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the homeowner who created this build sheet.",
+          "maxLength": 128
+        },
+        "ownerEmail": {
+          "type": "string",
+          "description": "Authenticated email address of the owner.",
+          "maxLength": 150
+        },
+        "name": {
+          "type": "string",
+          "description": "Homeowner or contact name.",
+          "maxLength": 100
+        },
+        "contact": {
+          "type": "string",
+          "description": "Preferred email or phone number for site walk coordination.",
+          "maxLength": 150
+        },
+        "county": {
+          "type": "string",
+          "description": "Southeast Wisconsin county.",
+          "maxLength": 40
+        },
+        "tierId": {
+          "type": "string",
+          "description": "Selected starting modular solar tier identifier.",
+          "pattern": "^(dolly|ev-solar|homestead|sovereign)$"
+        },
+        "tierName": {
+          "type": "string",
+          "description": "Display name of the selected modular solar tier.",
+          "maxLength": 60
+        },
+        "track": {
+          "type": "string",
+          "description": "Battery certification path (certified UL 9540 or offgrid value).",
+          "pattern": "^(certified|offgrid)$"
+        },
+        "goal": {
+          "type": "string",
+          "description": "3-to-5 year modular upgrade goal.",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional property, roof/carport, EV, or calculator notes.",
+          "maxLength": 1000
+        },
+        "estimatedNetCost": {
+          "type": "number",
+          "description": "Estimated net installed cost in USD."
+        },
+        "estimatedYear1Savings": {
+          "type": "number",
+          "description": "Estimated Year-1 utility and fuel savings in USD."
+        },
+        "status": {
+          "type": "string",
+          "description": "Build sheet workflow status.",
+          "pattern": "^(submitted|scheduled|quoted)$"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Server timestamp when the build sheet was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Server timestamp when the build sheet was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerEmail",
+        "name",
+        "contact",
+        "county",
+        "tierId",
+        "tierName",
+        "track",
+        "goal",
+        "notes",
+        "estimatedNetCost",
+        "estimatedYear1Savings",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/buildSheets/{sheetId}": {
+      "schema": "BuildSheet",
+      "description": "Owner-scoped SE Wisconsin modular solar build sheets and consultation requests."
+    }
+  }
+}

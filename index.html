@@ -635,14 +635,16 @@
             </div>
 
             <form class="planner-form reveal" id="planner-form">
+              <div class="planner-auth-bar" id="planner-auth-bar"></div>
+
               <div class="form-row-2">
                 <div class="field">
                   <label for="planner-name">Your Name</label>
-                  <input type="text" id="planner-name" name="name" placeholder="Alex Kowalski" required />
+                  <input type="text" id="planner-name" name="name" maxlength="100" placeholder="Alex Kowalski" required />
                 </div>
                 <div class="field">
                   <label for="planner-contact">Email or Phone</label>
-                  <input type="text" id="planner-contact" name="contact" placeholder="alex@example.com" required />
+                  <input type="text" id="planner-contact" name="contact" maxlength="150" placeholder="alex@example.com" required />
                 </div>
               </div>
 
@@ -682,22 +684,20 @@
                   id="planner-notes"
                   name="notes"
                   rows="3"
+                  maxlength="1000"
                   placeholder="e.g., Detached 2-car garage in Waukesha, driving an EV 250 mi/wk, want off-grid EV charging first with room to expand..."
                 ></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary" id="planner-submit-btn">
-                Generate My Modular Build Sheet
+                Save My Modular Build Sheet
               </button>
 
-              <div class="form-summary-output" id="planner-output" aria-live="polite">
-                <div class="mono" style="font-size: 0.76rem; color: var(--spruce-300); text-transform: uppercase; letter-spacing: 0.08em;">
-                  Build Sheet Ready · Local Preview Mode
-                </div>
-                <pre id="planner-output-pre"></pre>
-                <button type="button" class="btn btn-secondary-dark btn-sm" id="planner-copy-btn">
-                  Copy Build Sheet to Clipboard
-                </button>
+              <div class="planner-status" id="planner-status" role="status" aria-live="polite"></div>
+
+              <div class="planner-saved-box" id="planner-saved-box" aria-live="polite">
+                <div class="mono saved-box-heading">Your Saved Modular Build Sheets</div>
+                <div class="planner-saved-list" id="planner-saved-list"></div>
               </div>
             </form>
           </div>
