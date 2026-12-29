@@ -17,6 +17,12 @@
     />
   </head>
   <body>
+    <!-- ===================== CONTINUOUS FOREST BACKDROP ===================== -->
+    <div class="page-forest-bg" aria-hidden="true">
+      <img src="/src/assets/images/forest-backdrop.jpg" alt="" />
+      <div class="page-forest-tint"></div>
+    </div>
+
     <!-- ===================== HEADER ===================== -->
     <header class="site-header" id="site-header">
       <div class="container nav-inner">
@@ -63,18 +69,10 @@
     <main id="top">
       <!-- ===================== HERO ===================== -->
       <section class="hero" aria-label="Introduction">
-        <div class="hero-backdrop" aria-hidden="true">
-          <img
-            src="/src/assets/images/hero-electric-gnomes.jpg"
-            alt="Electric Gnome artisans wiring copper-wound modular solar panels and stacked battery modules in a misty Wisconsin forest"
-          />
-          <div class="hero-scrim"></div>
-        </div>
-
         <canvas class="fractal-overlay" id="hero-fractal-canvas" aria-hidden="true"></canvas>
 
-        <div class="container hero-content">
-          <div class="hero-copy">
+        <div class="container hero-stage">
+          <div class="hero-copy-card">
             <div class="hero-kicker">Southeast Wisconsin · Craft-Built Modular Solar</div>
             <h1>Start Small. Upgrade Everything. Own Your Power.</h1>
             <p class="hero-sub">
@@ -88,9 +86,18 @@
             </div>
           </div>
 
-          <aside class="hero-aside" aria-label="Modular Upgrade Ladder Overview">
+          <figure class="hero-artwork-frame">
+            <img
+              src="/src/assets/images/hero-electric-gnomes.jpg"
+              alt="Three mischievous Electric Gnomes in red hats tinkering with solar panels, copper coils, batteries, and an oscilloscope in a Wisconsin forest"
+            />
+          </figure>
+        </div>
+
+        <div class="container">
+          <aside class="hero-ladder-dock" aria-label="Modular Upgrade Ladder Overview">
             <div class="hero-aside-title">The 100% Carry-Forward Ladder</div>
-            <ol class="hero-path-list">
+            <ol class="hero-ladder-grid">
               <li>
                 <span class="step-code">01</span>
                 <div>
@@ -121,9 +128,7 @@
               </li>
             </ol>
           </aside>
-        </div>
 
-        <div class="container">
           <div class="hero-spec-strip">
             <div class="spec-item">
               <span class="spec-value">48V Open Standard</span>
@@ -406,26 +411,27 @@
       </section>
 
       <!-- ===================== TECHNE FRACTAL INTERLUDE ===================== -->
-      <section class="techne-banner" aria-label="Electric Gnome Craft Philosophy">
-        <div class="techne-banner-bg" aria-hidden="true">
-          <img
-            src="/src/assets/images/fractal-gnome-woodland.jpg"
-            alt="Electric Gnome artisan calibrating a copper toroidal hybrid inverter surrounded by golden fractal energy in a Wisconsin cedar forest"
-            loading="lazy"
-          />
-          <div class="techne-banner-scrim"></div>
-        </div>
-
+      <section class="section techne-banner" aria-label="Electric Gnome Craft Philosophy">
         <div class="container">
-          <div class="techne-banner-content reveal">
-            <span class="eyebrow">Techne · Craft Meets Voltage</span>
-            <h2>Built like an heirloom machine, scaled like a living forest.</h2>
-            <p>
-              Nature doesn’t pour a rigid monolith and pray it never needs to grow—it builds in self-similar,
-              resilient modules that branch as sunlight and demand increase. That is how we wire Southeast
-              Wisconsin: clean copper busbars, serviceable racks, cold-climate engineering, and quiet pride in
-              every crimped lug.
-            </p>
+          <div class="techne-split-card">
+            <figure class="techne-artwork-frame">
+              <img
+                src="/src/assets/images/fractal-gnome-woodland.jpg"
+                alt="Electric Gnome artisan calibrating a copper toroidal hybrid inverter surrounded by vibrant fractal energy in a Wisconsin cedar forest"
+                loading="lazy"
+              />
+            </figure>
+
+            <div class="techne-banner-content">
+              <span class="eyebrow">Techne · Craft Meets Voltage</span>
+              <h2>Built like an heirloom machine, scaled like a living forest.</h2>
+              <p>
+                Nature doesn’t pour a rigid monolith and pray it never needs to grow—it builds in self-similar,
+                resilient modules that branch as sunlight and demand increase. That is how we wire Southeast
+                Wisconsin: clean copper busbars, serviceable racks, cold-climate engineering, and quiet pride in
+                every crimped lug.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -609,7 +615,7 @@
       <section class="section surface-birch" id="planner">
         <div class="container">
           <div class="planner-grid">
-            <div class="reveal">
+            <div class="planner-intro reveal">
               <span class="eyebrow">Summon the Gnomes</span>
               <h2>Build your Southeast Wisconsin modular solar roadmap.</h2>
               <p class="section-lead">

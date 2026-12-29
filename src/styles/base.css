@@ -19,9 +19,38 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.65;
-  background-color: var(--birch-100);
+  background-color: transparent;
   color: var(--ink-dark);
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Continuous Full-Page Leafy Gnome Forest Backdrop */
+.page-forest-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--forest-950);
+}
+
+.page-forest-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.06);
+}
+
+.page-forest-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(8, 23, 16, 0.12) 0%,
+    rgba(8, 23, 16, 0.34) 100%
+  );
 }
 
 img {
@@ -42,28 +71,11 @@ textarea {
   color: inherit;
 }
 
-/* Tactile Paper & Forest Grain Surfaces */
-.surface-birch {
-  background-color: var(--birch-100);
-  background-image:
-    radial-gradient(circle at 10% 10%, rgba(226, 61, 45, 0.065), transparent 44%),
-    radial-gradient(circle at 88% 85%, rgba(25, 140, 78, 0.085), transparent 48%);
-  color: var(--ink-dark);
-}
-
-.surface-stone {
-  background-color: var(--birch-200);
-  background-image:
-    radial-gradient(circle at 82% 18%, rgba(226, 61, 45, 0.06), transparent 42%),
-    radial-gradient(circle at 14% 82%, rgba(25, 140, 78, 0.08), transparent 46%);
-  color: var(--ink-dark);
-}
-
+/* Transparent Section Bands — Leafy Gnome Forest Always Visible Behind Cards */
+.surface-birch,
+.surface-stone,
 .surface-forest {
-  background-color: var(--forest-900);
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(226, 61, 45, 0.12), transparent 46%),
-    radial-gradient(circle at 84% 88%, rgba(51, 209, 122, 0.13), transparent 48%);
+  background: transparent;
   color: var(--ink-light);
 }
 
@@ -80,7 +92,7 @@ textarea {
 
 .section {
   position: relative;
-  padding-block: var(--section-pad);
+  padding-block: clamp(3.25rem, 6vw, 5.25rem);
   scroll-margin-top: 76px;
 }
 
@@ -98,9 +110,9 @@ h4 {
 }
 
 h1 {
-  font-size: var(--text-hero);
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
   font-weight: 500;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
@@ -128,7 +140,7 @@ p {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--copper-500);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   max-width: 100%;
 }
 
@@ -140,25 +152,34 @@ p {
   flex-shrink: 0;
 }
 
+.section-header .eyebrow,
 .surface-forest .eyebrow,
-.techne-banner .eyebrow {
+.techne-banner .eyebrow,
+.planner-intro .eyebrow {
   color: var(--spruce-300);
 }
 
 .section-header {
-  max-width: 720px;
-  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  max-width: 780px;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+  background: rgba(8, 23, 16, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(105, 235, 159, 0.24);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2.1rem);
+  box-shadow: var(--shadow-dark);
+  color: var(--ink-light);
+}
+
+.section-header h2 {
+  color: var(--ink-light);
 }
 
 .section-lead {
-  margin-top: 1.05rem;
+  margin-top: 0.95rem;
   font-size: var(--text-lg);
-  line-height: 1.62;
-  color: var(--ink-dark-muted);
-}
-
-.surface-forest .section-lead {
-  color: var(--ink-light-muted);
+  line-height: 1.6;
+  color: #dcebe1;
 }
 
 .mono {
