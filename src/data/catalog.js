@@ -1,6 +1,6 @@
 import dollyCartImg from '../assets/images/dolly-cart-fractal.jpg';
 import evCanopyImg from '../assets/images/ev-solar-canopy.jpg';
-import heroGnomesImg from '../assets/images/hero-electric-gnomes.jpg';
+import homesteadSaturnaliaImg from '../assets/images/homestead-saturnalia.jpg';
 import fractalWoodlandImg from '../assets/images/fractal-gnome-woodland.jpg';
 import ultraWizardImg from '../assets/images/ultra-cyber-wizard.jpg';
 
@@ -114,8 +114,8 @@ export const TIERS = [
     name: 'The Homestead Core',
     shortName: 'Critical Loads Hybrid',
     tagline: 'Power your EV plus your home’s critical circuits—furnace, well, fridges, and office.',
-    image: heroGnomesImg,
-    imageAlt: 'Electric Gnomes wiring a multi-module solar battery and hybrid inverter system in the forest',
+    image: homesteadSaturnaliaImg,
+    imageAlt: 'Three festive Saturnalia Electric Gnomes in glowing brass goggles celebrating winter solstice around a 5-module 48V solar battery stack, bifacial panels, and a warm lit Wisconsin timber homestead',
     solarKw: 8.4,
     batteryKwh: 25.6,
     inverterKw: 12.0,
