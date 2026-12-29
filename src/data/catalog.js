@@ -10,25 +10,31 @@ import ultraWizardImg from '../assets/images/ultra-cyber-wizard.jpg';
  */
 
 export const SE_WI_CONSTANTS = {
-  // We Energies residential flat rate (Rg-1) as of 2026 ($0.19342/kWh)
-  weEnergiesRate2026: 0.1934,
-  // Approved 2027 rate ($0.205/kWh) and historical escalation (~5.5%/yr)
-  weEnergiesRate2027: 0.205,
-  weEnergiesPeakTOU: 0.3008,
-  // We Energies CGS-NM avoided-energy export credit baseline (~$0.036-$0.045/kWh) + retail netting
-  weEnergiesAvoidedExportRate: 0.04,
-  annualRateEscalation: 0.055,
-  // Southeast Wisconsin solar yield (Milwaukee/Waukesha avg ~1,220 kWh per kW DC/yr)
+  // We Energies 2026 Rg-1 all-in volumetric rate: $0.19342 energy + $0.00199 fuel + $0.00052 env = $0.19593/kWh
+  weEnergiesRate2026: 0.1959,
+  // We Energies fixed monthly fees solar cannot offset while grid-tied ($15.00 customer charge + $3.15 WI low-income fee)
+  weEnergiesFixedMonthly: 18.15,
+  // Approved PSC Docket 5-UR-112 increases (3.9% in 2027, 3.5% in 2028) -> conservative 4.0%/yr long-term escalation
+  weEnergiesRate2027: 0.2035,
+  weEnergiesPeakTOU: 0.3034,
+  // We Energies 2026 CGS-NM flat avoided-energy export credit ($0.03636/kWh)
+  weEnergiesAvoidedExportRate: 0.03636,
+  annualRateEscalation: 0.04,
+  // Southeast Wisconsin PVWatts TMY solar yield (Milwaukee/Waukesha avg ~1,220 kWh per kW DC/yr)
   wiSolarYieldPerKw: 1220,
-  // Focus on Energy 2026 residential rebate: $600/kW up to $2,400 max (requires grid-tied qualified install)
+  // 12-month Milwaukee PVWatts solar production distribution (Jan..Dec, sums to 1.000)
+  wiMonthlySolarWeights: [0.044, 0.058, 0.088, 0.104, 0.12, 0.125, 0.126, 0.112, 0.091, 0.062, 0.039, 0.031],
+  // Typical SE WI residential electric consumption profile (Jan..Dec, sums to 1.000)
+  wiMonthlyLoadWeights: [0.088, 0.08, 0.078, 0.072, 0.076, 0.092, 0.104, 0.1, 0.082, 0.074, 0.074, 0.08],
+  // Focus on Energy 2026 residential rebate: $600/kW DC up to $2,400 max (grid-tied qualified install; hits cap at 4 kW)
   focusOnEnergyPerKw: 600,
   focusOnEnergyCap: 2400,
-  // Wisconsin 100% sales tax exemption on qualifying solar equipment (saves ~5.5% in SE WI)
+  // Wisconsin 100% sales tax exemption on qualifying solar equipment (~5.5% avg SE WI rate)
   wiSalesTaxRate: 0.055,
-  // EV vs. gas assumptions for SE Wisconsin drivers
+  // EV vs. gas assumptions for 4-season SE Wisconsin driving
   gasPricePerGallon: 3.25,
   avgGasMpg: 27,
-  evMilesPerKwh: 3.4,
+  evMilesPerKwh: 3.2,
 };
 
 export const TIERS = [
@@ -83,14 +89,14 @@ export const TIERS = [
     inverterKw: 6.5,
     priceOffgrid: 9400,
     priceCertified: 11200,
-    installNote: 'Zero utility interconnection red tape · Drives 14,000+ solar miles/year',
+    installNote: 'Zero utility interconnection red tape · Drives ~11,000–13,000 Wisconsin solar miles/year',
     gridRebateEligible: false,
-    outcomeBadge: 'Drive 100% on Sunshine',
-    coverageGist: 'Expect to cover ~100% of a 14,000 mi/yr EV commute—eliminating $1,800–$2,800/yr in gas or grid charging.',
+    outcomeBadge: 'Drive 80–90% of Miles on Sunshine',
+    coverageGist: 'Expect to cover ~80–90% of a typical Wisconsin EV commute (~11,000–13,000 solar mi/yr)—saving ~$1,400–$1,800/yr vs. gasoline.',
     gridRole: 'Zero-Red-Tape Off-Grid Fueling',
-    paybackGist: 'Fastest payback in the lineup (~4–5 yrs vs. gasoline) with zero utility permission queue or rate-hike exposure.',
+    paybackGist: 'Fastest payback in the lineup (~6–7 yrs vs. gasoline) with zero utility permission queue or rate-hike exposure.',
     summary:
-      'Turn sunshine directly into miles without waiting on utility paperwork or paying 19–30¢/kWh. A 4.4 kW solar array (garage roof, ground mount, or timber carport) charges 15.36 kWh of modular 48V storage all day, then dumps fast 240V Level 2 power into your EV when you pull in at night—plus an auxiliary outlet for workshop tools or outage backup.',
+      'Turn sunshine directly into miles without waiting on utility paperwork or paying 19.6–30.3¢/kWh. A 4.4 kW solar array (garage roof, ground mount, or timber carport) charges 15.36 kWh of modular 48V storage all day, then dumps fast 240V Level 2 power into your EV when you pull in at night—plus an auxiliary outlet for workshop tools or outage backup.',
     included: [
       '4.4 kW bifacial solar array (garage roof, ground mount, or carport-ready)',
       '15.36 kWh modular 48V LiFePO4 battery bank (3× 5.12 kWh stack)',
@@ -99,7 +105,7 @@ export const TIERS = [
       'Auxiliary 120V/240V backup sub-outlet for outages & garage loads',
     ],
     bestFor: [
-      'EV drivers wiping out $1,800–$2,800/yr in gasoline or utility charging',
+      'EV drivers cutting ~$1,400–$1,800/yr in gasoline (or ~$800/yr in grid charging)',
       'Homeowners wanting fast install with zero We Energies permission delays',
       'Two-stage planners: start off-grid today, tie into home loads tomorrow',
       'Cutting household petroleum dependence immediately',
@@ -344,22 +350,22 @@ export const BUILD_ADDON_ITEMS = [
   {
     id: 'dollyFrame',
     name: 'Steel Rolling Dolly Frame + Pneumatic Tires',
-    cost: 550,
+    cost: 450,
   },
   {
     id: 'evCircuit',
     name: 'Dedicated 240V Level 2 EV Charger Circuit',
-    cost: 950,
+    cost: 850,
   },
   {
     id: 'transferPanel',
     name: 'Critical-Loads Transfer Subpanel & Breakers',
-    cost: 1350,
+    cost: 1250,
   },
   {
     id: 'coldKit',
     name: 'Sub-Zero WI Heated Battery Enclosure Kit',
-    cost: 550,
+    cost: 500,
   },
   {
     id: 'carportStructure',

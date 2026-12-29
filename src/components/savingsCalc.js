@@ -19,11 +19,11 @@ function round1(val) {
 }
 
 const CUSTOM_UNIT_RATES = {
-  solarPerKw: 620,
-  batteryPerKwhOffgrid: 245,
-  batteryPerKwhCertified: 375,
-  inverterPerKwOffgrid: 300,
-  inverterPerKwCertified: 355,
+  solarPerKw: 600,
+  batteryPerKwhOffgrid: 240,
+  batteryPerKwhCertified: 355,
+  inverterPerKwOffgrid: 260,
+  inverterPerKwCertified: 260,
 };
 
 const TIER_CUSTOM_PRESETS = {
@@ -310,27 +310,67 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
         : 0;
     const netCost = Math.max(0, baseCost - focusRebate);
 
-    const annualSolarKwh = Math.round(solarKw * SE_WI_CONSTANTS.wiSolarYieldPerKw);
+    // Portable dolly starter panels are deployed intermittently (~70% annual utilization vs. fixed mounts)
+    const utilizationFactor = tierId === 'dolly' && state.mode === 'package' ? 0.7 : 1.0;
+    const annualSolarKwh = Math.round(solarKw * SE_WI_CONSTANTS.wiSolarYieldPerKw * utilizationFactor);
+
+    // Exclude We Energies fixed monthly customer + WI low-income fees ($18.15/mo) that grid-tied solar cannot erase
+    const volumetricMonthlyBill = Math.max(0, state.monthlyBill - SE_WI_CONSTANTS.weEnergiesFixedMonthly);
+    const annualHomeKwhNeeded = (volumetricMonthlyBill * 12) / SE_WI_CONSTANTS.weEnergiesRate2026;
     const annualMiles = state.weeklyMiles * 52;
     const annualEvKwhNeeded = annualMiles / SE_WI_CONSTANTS.evMilesPerKwh;
-    const annualHomeKwhNeeded = (state.monthlyBill * 12) / SE_WI_CONSTANTS.weEnergiesRate2026;
+
+    // 12-month Milwaukee PVWatts seasonal simulation + We Energies monthly CGS-NM netting
+    const deliveryEfficiency = rebateEligibleNow ? 0.96 : 0.9; // 96% grid-tied AC vs. 90% battery-buffered off-grid
+    const solarWeights = SE_WI_CONSTANTS.wiMonthlySolarWeights;
+    const loadWeights = SE_WI_CONSTANTS.wiMonthlyLoadWeights;
 
     let evSolarKwh = 0;
     let homeSolarKwh = 0;
+    let surplusExportKwh = 0;
+
     if (annualSolarKwh > 0) {
-      if (tierId === 'ev-solar' && state.mode === 'package') {
-        evSolarKwh = Math.min(annualSolarKwh, annualEvKwhNeeded);
-        homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh) * 0.75, annualHomeKwhNeeded);
-      } else if (tierId === 'dolly' && state.mode === 'package') {
-        evSolarKwh = Math.min(annualSolarKwh * 0.4, annualEvKwhNeeded);
-        homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh), annualHomeKwhNeeded);
-      } else {
-        evSolarKwh = Math.min(annualSolarKwh * 0.45, annualEvKwhNeeded);
-        homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh), annualHomeKwhNeeded);
+      for (let m = 0; m < 12; m++) {
+        let rem = annualSolarKwh * solarWeights[m] * deliveryEfficiency;
+        const monthEvNeed = annualEvKwhNeeded / 12;
+        const monthHomeNeed = annualHomeKwhNeeded * loadWeights[m];
+        let mEv = 0;
+        let mHome = 0;
+
+        if (tierId === 'ev-solar' && state.mode === 'package') {
+          mEv = Math.min(rem, monthEvNeed);
+          rem -= mEv;
+          mHome = Math.min(rem * 0.65, monthHomeNeed * 0.45);
+          rem -= mHome;
+        } else if (tierId === 'dolly' && state.mode === 'package') {
+          mEv = Math.min(rem * 0.35, monthEvNeed);
+          rem -= mEv;
+          mHome = Math.min(rem, monthHomeNeed * 0.25);
+          rem -= mHome;
+        } else {
+          mEv = Math.min(rem * 0.45, monthEvNeed);
+          rem -= mEv;
+          // Off-grid self-consumption is bounded by battery buffer without monthly grid net-metering
+          const offgridMatchFactor = Math.min(0.92, 0.55 + batteryKwh / 80);
+          const homeCap = rebateEligibleNow ? monthHomeNeed : monthHomeNeed * offgridMatchFactor;
+          mHome = Math.min(rem, homeCap);
+          rem -= mHome;
+          if (rem > 0 && mEv < monthEvNeed) {
+            const extraEv = Math.min(rem, monthEvNeed - mEv);
+            mEv += extraEv;
+            rem -= extraEv;
+          }
+        }
+
+        evSolarKwh += mEv;
+        homeSolarKwh += mHome;
+        if (rebateEligibleNow) {
+          surplusExportKwh += rem;
+        }
       }
     }
 
-    const surplusExportKwh = Math.max(0, Math.round(annualSolarKwh - evSolarKwh - homeSolarKwh));
+    surplusExportKwh = Math.max(0, Math.round(surplusExportKwh));
     const exportCreditEligible = rebateEligibleNow && surplusExportKwh > 0;
     const year1ExportCredit = exportCreditEligible
       ? Math.round(surplusExportKwh * SE_WI_CONSTANTS.weEnergiesAvoidedExportRate)
@@ -342,8 +382,11 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
       : SE_WI_CONSTANTS.weEnergiesRate2026;
 
     const year1EvSavings = Math.round(evSolarKwh * evValuePerKwh);
+    // Conservative 5% TOU peak-shaving uplift on grid-tied systems with >= 20 kWh storage
     const effectiveHomeRate =
-      batteryKwh >= 20 ? SE_WI_CONSTANTS.weEnergiesRate2026 * 1.12 : SE_WI_CONSTANTS.weEnergiesRate2026;
+      rebateEligibleNow && batteryKwh >= 20
+        ? SE_WI_CONSTANTS.weEnergiesRate2026 * 1.05
+        : SE_WI_CONSTANTS.weEnergiesRate2026;
     const year1HomeSavings = Math.round(homeSolarKwh * effectiveHomeRate);
     const year1TotalSavings = year1EvSavings + year1HomeSavings + year1ExportCredit;
 
@@ -354,7 +397,7 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
     let cumulative = 0;
     let paybackYears = null;
     if (year1TotalSavings > 0 && netCost > 0) {
-      for (let yr = 1; yr <= 15; yr++) {
+      for (let yr = 1; yr <= 25; yr++) {
         const factor = Math.pow(1 + SE_WI_CONSTANTS.annualRateEscalation, yr - 1);
         const yrSave = year1TotalSavings * factor;
         cumulative += yrSave;
@@ -381,16 +424,30 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
       year1TotalSavings,
       loadCoveragePct,
       tenYearSavings: Math.round(tenYearSavings),
-      paybackYears: paybackYears || (year1TotalSavings > 0 ? '15+' : '—'),
+      paybackYears: paybackYears || (year1TotalSavings > 0 ? '25+' : '—'),
     };
   }
 
   function computePackage() {
     const tier = TIERS.find((t) => t.id === state.tierId) || TIERS[1];
     const baseCost = state.track === 'certified' ? tier.priceCertified : tier.priceOffgrid;
-    const equipmentCost = Math.round(baseCost * 0.72);
-    const installCost = baseCost - equipmentCost;
     const rebateEligibleNow = state.track === 'certified' && tier.gridRebateEligible;
+
+    const rawSolar = tier.solarKw * CUSTOM_UNIT_RATES.solarPerKw;
+    const rawBat =
+      tier.batteryKwh *
+      (state.track === 'certified'
+        ? CUSTOM_UNIT_RATES.batteryPerKwhCertified
+        : CUSTOM_UNIT_RATES.batteryPerKwhOffgrid);
+    const rawInv = tier.inverterKw * CUSTOM_UNIT_RATES.inverterPerKwOffgrid + 450;
+    const rawInst = 300 + tier.solarKw * 180 + tier.batteryKwh * 15;
+    const scale = baseCost / Math.max(1, rawSolar + rawBat + rawInv + rawInst);
+
+    const solarShare = Math.round(rawSolar * scale);
+    const batteryShare = Math.round(rawBat * scale);
+    const inverterAndBosShare = Math.round(rawInv * scale);
+    const installCost = Math.max(0, baseCost - solarShare - batteryShare - inverterAndBosShare);
+    const equipmentCost = solarShare + batteryShare + inverterAndBosShare;
 
     const energy = computeEnergyAndSavings({
       solarKw: tier.solarKw,
@@ -401,13 +458,6 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
       tierId: tier.id,
     });
 
-    const batteryShare = Math.round(
-      tier.batteryKwh * (state.track === 'certified' ? 375 : 248)
-    );
-    const solarShare = Math.round(tier.solarKw * 640);
-    const inverterAndBosShare = Math.max(650, equipmentCost - batteryShare - solarShare);
-    const adjustedInstall = Math.max(0, baseCost - (batteryShare + solarShare + inverterAndBosShare));
-
     const lineItems = [
       { label: `Bifacial solar array & racking (${tier.solarKw} kW${tier.isUltra ? '+' : ''})`, cost: solarShare },
       {
@@ -417,7 +467,7 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
         cost: batteryShare,
       },
       { label: `Hybrid inverter (${tier.inverterKw} kW) & copper BOS`, cost: inverterAndBosShare },
-      { label: 'SE WI craft install, commissioning & upgrade blueprint', cost: adjustedInstall },
+      { label: 'SE WI craft install, commissioning & upgrade blueprint', cost: installCost },
     ];
 
     const futureRebateNote =
@@ -497,10 +547,10 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
     const installCost =
       hasAnything && state.includeInstall
         ? Math.round(
-            350 +
-              solarKw * 195 +
-              batteryKwh * 18 +
-              (state.addons.has('transferPanel') ? 450 : 0) +
+            300 +
+              solarKw * 180 +
+              batteryKwh * 15 +
+              (state.addons.has('transferPanel') ? 350 : 0) +
               (state.addons.has('carportStructure') ? 850 : 0)
           )
         : 0;
@@ -660,12 +710,12 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
             <span class="val is-credit">${usd.format(r.year1EvSavings)} / yr</span>
           </li>
           <li>
-            <span>We Energies bill offset (@ 19.3¢/kWh + peak shaving)</span>
+            <span>We Energies bill offset (@ 19.6¢/kWh volumetric)</span>
             <span class="val is-credit">${usd.format(r.year1HomeSavings)} / yr</span>
           </li>
           ${surplusRow}
           <li>
-            <span>10-yr projected savings (5.5%/yr rate escalation)</span>
+            <span>10-yr projected savings (4.0%/yr rate escalation)</span>
             <span class="val is-credit">${usd.format(r.tenYearSavings)}</span>
           </li>
           <li>
@@ -726,7 +776,7 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
         </button>
 
         <p class="calc-disclaimer">
-          Transparent SE Wisconsin modular estimate using 2026 We Energies Rg-1 ($0.1934/kWh), 1,220 kWh/kW/yr solar yield, and 2026 Focus on Energy terms ($600/kW up to $2,400 on grid-tied certified installs). Exact quote confirmed on site.
+          12-month Milwaukee PVWatts seasonal model (1,220 kWh/kW/yr) using 2026 We Energies Rg-1 volumetric rate ($0.1959/kWh, excluding $18.15/mo fixed utility fees), CGS-NM monthly netting ($0.03636/kWh excess credit), 4.0%/yr escalation, 3.2 mi/kWh WI 4-season EV efficiency, and 2026 Focus on Energy rebate ($600/kW up to $2,400; pre-install reservation required). Exact quote confirmed on site.
         </p>
       `;
 
@@ -830,12 +880,12 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
           <span class="val is-credit">${usd.format(r.year1EvSavings)} / yr</span>
         </li>
         <li>
-          <span>We Energies bill offset (@ 19.3¢/kWh + peak shaving)</span>
+          <span>We Energies bill offset (@ 19.6¢/kWh volumetric)</span>
           <span class="val is-credit">${usd.format(r.year1HomeSavings)} / yr</span>
         </li>
         ${surplusRow}
         <li>
-          <span>10-yr projected savings (5.5%/yr rate escalation)</span>
+          <span>10-yr projected savings (4.0%/yr rate escalation)</span>
           <span class="val is-credit">${usd.format(r.tenYearSavings)}</span>
         </li>
         <li>
@@ -858,7 +908,7 @@ export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
       </div>
 
       <p class="calc-disclaimer">
-        Illustrative SE Wisconsin estimate based on 2026 We Energies Rg-1 energy charge ($0.1934/kWh), CGS-NM avoided-cost export baseline ($0.04/kWh), 1,220 kWh/kW/yr local solar yield, $3.25/gal gasoline vs. 27 MPG vehicle, and 2026 Focus on Energy terms ($600/kW up to $2,400; requires pre-install reservation). Exact pricing confirmed on site.
+        12-month Milwaukee PVWatts seasonal model (1,220 kWh/kW/yr) using 2026 We Energies Rg-1 volumetric rate ($0.1959/kWh, excluding $18.15/mo fixed utility fees), CGS-NM monthly netting ($0.03636/kWh excess credit), 4.0%/yr escalation, 3.2 mi/kWh WI 4-season EV efficiency, $3.25/gal gasoline @ 27 MPG, and 2026 Focus on Energy rebate ($600/kW up to $2,400; pre-install reservation required). Exact pricing confirmed on site.
       </p>
     `;
 
