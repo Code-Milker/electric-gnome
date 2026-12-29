@@ -1,53 +1,53 @@
-/* Electric Gnome — Sylvan Techne Design Tokens */
+/* Electric Gnome — Punchy Sylvan Techne Design Tokens */
 
 :root {
-  /* Palette — Deep Forest & Workshop Dark Surfaces */
-  --forest-950: #0a110d;
-  --forest-900: #0f1914;
-  --forest-850: #15231c;
-  --forest-800: #1c2e25;
-  --forest-700: #273e32;
-  --forest-600: #365444;
+  /* Palette — Lush Deep Evergreen & Workshop Surfaces */
+  --forest-950: #081710;
+  --forest-900: #0d2217;
+  --forest-850: #132f21;
+  --forest-800: #1a3d2b;
+  --forest-700: #23523a;
+  --forest-600: #2e6b4c;
 
-  /* Palette — Warm Birch & Stone Editorial Surfaces */
-  --birch-50: #fbf9f4;
-  --birch-100: #f4efe4;
-  --birch-200: #eae2d2;
-  --birch-300: #d9ceba;
-  --birch-400: #bdb099;
+  /* Palette — Crisp Sunlit Cream & Sage-Stone Editorial Surfaces */
+  --birch-50: #fffdf8;
+  --birch-100: #f6f3e8;
+  --birch-200: #e9ebd9;
+  --birch-300: #d5dbc3;
+  --birch-400: #b2bda0;
 
-  /* Accents — Burnished Copper & Live Amber (Zero Purple) */
-  --copper-700: #9b4b0e;
-  --copper-600: #bd5e16;
-  --copper-500: #d67222;
-  --copper-400: #e8913a;
-  --amber-300: #f4b859;
-  --amber-100: #faecd4;
+  /* Primary Accent — Poppin' Gnome-Cap Vermilion Red & Electric Gold */
+  --copper-700: #a82317;
+  --copper-600: #c93022;
+  --copper-500: #e23d2d;
+  --copper-400: #f25744;
+  --amber-300: #ffca47;
+  --amber-100: #fff1cc;
 
-  /* Secondary Accent — Spruce Charge Green */
-  --spruce-700: #1d5438;
-  --spruce-600: #286e4a;
-  --spruce-400: #59b885;
-  --spruce-300: #87d6aa;
-  --spruce-100: #e0f0e6;
+  /* Secondary Accent — Poppin' Electric Emerald Green */
+  --spruce-700: #11693b;
+  --spruce-600: #198c4e;
+  --spruce-400: #33d17a;
+  --spruce-300: #69eb9f;
+  --spruce-100: #dcf7e6;
 
   /* Semantic Inks */
-  --ink-dark: #151e18;
-  --ink-dark-muted: #46544b;
-  --ink-dark-subtle: #66756b;
-  --ink-light: #f3efe6;
-  --ink-light-muted: #b5c2b9;
-  --ink-light-subtle: #87988d;
+  --ink-dark: #102016;
+  --ink-dark-muted: #395042;
+  --ink-dark-subtle: #576f60;
+  --ink-light: #f7f5ec;
+  --ink-light-muted: #c2d6c9;
+  --ink-light-subtle: #8eab99;
 
   /* Semantic Borders & Elevation */
-  --border-light: rgba(21, 30, 24, 0.13);
-  --border-light-strong: rgba(21, 30, 24, 0.24);
-  --border-dark: rgba(243, 239, 230, 0.13);
-  --border-dark-strong: rgba(243, 239, 230, 0.24);
+  --border-light: rgba(16, 32, 22, 0.14);
+  --border-light-strong: rgba(16, 32, 22, 0.28);
+  --border-dark: rgba(247, 245, 236, 0.15);
+  --border-dark-strong: rgba(247, 245, 236, 0.28);
 
-  --shadow-sm: 0 2px 8px rgba(10, 17, 13, 0.06);
-  --shadow-md: 0 12px 32px rgba(10, 17, 13, 0.11);
-  --shadow-lg: 0 24px 56px rgba(10, 17, 13, 0.22);
+  --shadow-sm: 0 3px 10px rgba(8, 23, 16, 0.07);
+  --shadow-md: 0 14px 34px rgba(8, 23, 16, 0.13);
+  --shadow-lg: 0 24px 56px rgba(8, 23, 16, 0.24);
   --shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.42);
 
   /* Typography */
@@ -69,9 +69,9 @@
   --container-max: 1220px;
   --container-narrow: 920px;
   --section-pad: clamp(4.5rem, 8vw, 7.5rem);
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
