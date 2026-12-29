@@ -9,9 +9,10 @@ const usd = new Intl.NumberFormat('en-US', {
 export function initTierExplorer({ onSelectForCalculator }) {
   const tabsEl = document.getElementById('tier-tabs');
   const stageEl = document.getElementById('tier-stage');
-  if (!tabsEl || !stageEl) return;
+  const outcomesEl = document.getElementById('tier-outcomes-strip');
+  if (!tabsEl || !stageEl) return null;
 
-  let activeId = 'ev-solar'; // Lead on the signature Off-Grid EV Solar tier (all 4 one click away)
+  let activeId = 'ev-solar';
 
   function renderTabs() {
     tabsEl.innerHTML = TIERS.map((tier) => {
@@ -28,7 +29,7 @@ export function initTierExplorer({ onSelectForCalculator }) {
         >
           <span class="tier-tab-num">${tier.code}</span>
           <span class="tier-tab-name">${tier.name}</span>
-          <span class="tier-tab-price">From ${usd.format(tier.priceOffgrid)} · ${tier.batteryKwh} kWh</span>
+          <span class="tier-tab-price">From ${usd.format(tier.priceOffgrid)} · ${tier.solarKw} kW</span>
         </button>
       `;
     }).join('');
@@ -64,9 +65,18 @@ export function initTierExplorer({ onSelectForCalculator }) {
             </div>
           </div>
 
-          <p class="tier-summary" style="margin-top: 1.15rem;">${tier.summary}</p>
+          <div class="tier-outcome-box">
+            <div class="tier-outcome-head">
+              <span class="tier-outcome-pill">${tier.outcomeBadge}</span>
+              <span class="mono tier-outcome-role">${tier.gridRole}</span>
+            </div>
+            <p class="tier-outcome-gist"><strong>What to expect:</strong> ${tier.coverageGist}</p>
+            <p class="tier-outcome-payback">${tier.paybackGist}</p>
+          </div>
 
-          <div class="tier-columns" style="margin-top: 1.45rem;">
+          <p class="tier-summary" style="margin-top: 1.05rem;">${tier.summary}</p>
+
+          <div class="tier-columns" style="margin-top: 1.35rem;">
             <div>
               <div class="tier-col-label">Modular Hardware Included</div>
               <ul class="tier-list">
@@ -81,14 +91,14 @@ export function initTierExplorer({ onSelectForCalculator }) {
             </div>
           </div>
 
-          <div class="tier-carry-box" style="margin-top: 1.45rem;">
+          <div class="tier-carry-box" style="margin-top: 1.35rem;">
             <div class="tier-carry-title">Modular Upgrade Bridge → ${tier.nextTierName}</div>
             <p class="tier-carry-text">${tier.carryForward}</p>
           </div>
         </div>
 
         <div class="tier-actions">
-          <a href="#battery-tracks" class="btn btn-secondary-light btn-sm">Compare Battery Tracks</a>
+          <a href="#battery-tracks" class="btn btn-secondary-light btn-sm">Next Step: Battery Track →</a>
           <button type="button" class="btn btn-primary btn-sm" id="tier-to-calc-btn" data-tier-id="${tier.id}">
             Estimate in Calculator →
           </button>
@@ -106,14 +116,54 @@ export function initTierExplorer({ onSelectForCalculator }) {
     }
   }
 
+  function renderOutcomeStrip() {
+    if (!outcomesEl) return;
+    outcomesEl.innerHTML = TIERS.map((tier) => {
+      const isActive = tier.id === activeId;
+      return `
+        <button
+          type="button"
+          class="outcome-card ${isActive ? 'is-active' : ''} ${tier.isUltra ? 'is-ultra' : ''}"
+          data-outcome-tier="${tier.id}"
+        >
+          <span class="mono outcome-code">${tier.code} · ${tier.solarKw} kW</span>
+          <strong class="outcome-title">${tier.outcomeBadge}</strong>
+          <span class="outcome-desc">${tier.coverageGist}</span>
+          <span class="mono outcome-role">${tier.gridRole}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function selectTier(tierId) {
+    if (!TIERS.some((t) => t.id === tierId)) return;
+    activeId = tierId;
+    renderTabs();
+    renderStage();
+    renderOutcomeStrip();
+    if (onSelectForCalculator) {
+      onSelectForCalculator(tierId);
+    }
+  }
+
   tabsEl.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-tier-id]');
     if (!btn) return;
-    activeId = btn.dataset.tierId;
-    renderTabs();
-    renderStage();
+    selectTier(btn.dataset.tierId);
   });
+
+  if (outcomesEl) {
+    outcomesEl.addEventListener('click', (event) => {
+      const card = event.target.closest('[data-outcome-tier]');
+      if (!card) return;
+      selectTier(card.dataset.outcomeTier);
+      stageEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
 
   renderTabs();
   renderStage();
+  renderOutcomeStrip();
+
+  return { selectTier };
 }

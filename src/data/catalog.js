@@ -15,6 +15,8 @@ export const SE_WI_CONSTANTS = {
   // Approved 2027 rate ($0.205/kWh) and historical escalation (~5.5%/yr)
   weEnergiesRate2027: 0.205,
   weEnergiesPeakTOU: 0.3008,
+  // We Energies CGS-NM avoided-energy export credit baseline (~$0.036-$0.045/kWh) + retail netting
+  weEnergiesAvoidedExportRate: 0.04,
   annualRateEscalation: 0.055,
   // Southeast Wisconsin solar yield (Milwaukee/Waukesha avg ~1,220 kWh per kW DC/yr)
   wiSolarYieldPerKw: 1220,
@@ -45,6 +47,10 @@ export const TIERS = [
     priceCertified: 3950,
     installNote: 'Hand-built in SE WI · Ready to roll out of your garage on Day 1',
     gridRebateEligible: false,
+    outcomeBadge: 'Storm Backup & Zero-Gas Utility',
+    coverageGist: 'Covers emergency essentials (fridge, sump pump, furnace blower, Wi-Fi) + cordless shop power.',
+    gridRole: 'Portable Off-Grid Starter',
+    paybackGist: 'Replaces loud $1,500+ gas generators & fuel cans while serving as your first reusable 48V battery brick.',
     summary:
       'Ditch loud, smelly gas generators forever. The Spark Cart bolts a full-sized 48V 5.12 kWh LiFePO4 server-rack battery and 3 kW pure-sine hybrid inverter onto a pneumatic-tire steel dolly, paired with portable or ground-stand solar panels. Roll it to your workshop, keep your sump pump and fridge humming during winter ice storms, or trickle-charge an EV.',
     included: [
@@ -79,6 +85,10 @@ export const TIERS = [
     priceCertified: 11200,
     installNote: 'Zero utility interconnection red tape · Drives 14,000+ solar miles/year',
     gridRebateEligible: false,
+    outcomeBadge: 'Drive 100% on Sunshine',
+    coverageGist: 'Expect to cover ~100% of a 14,000 mi/yr EV commute—eliminating $1,800–$2,800/yr in gas or grid charging.',
+    gridRole: 'Zero-Red-Tape Off-Grid Fueling',
+    paybackGist: 'Fastest payback in the lineup (~4–5 yrs vs. gasoline) with zero utility permission queue or rate-hike exposure.',
     summary:
       'Turn sunshine directly into miles without waiting on utility paperwork or paying 19–30¢/kWh. A 4.4 kW solar array (garage roof, ground mount, or timber carport) charges 15.36 kWh of modular 48V storage all day, then dumps fast 240V Level 2 power into your EV when you pull in at night—plus an auxiliary outlet for workshop tools or outage backup.',
     included: [
@@ -113,6 +123,10 @@ export const TIERS = [
     priceCertified: 19900,
     installNote: 'Automatic <10ms switchover · Eligible for Focus on Energy if grid-tied',
     gridRebateEligible: true,
+    outcomeBadge: 'Slash 65–85% of Bills + Peak Shave',
+    coverageGist: 'Expect to cover your EV plus 65–85% of a typical Wisconsin home electric bill—while dodging 30.1¢/kWh peaks.',
+    gridRole: 'Peak-Shaving & Storm Autonomy',
+    paybackGist: 'Unlocks the max $2,400 Focus on Energy cash rebate on the Certified track and shields you from multi-day blackouts.',
     summary:
       'Expand your existing array and stack up to 25.6 kWh of 48V batteries paired with a 12 kW split-phase hybrid inverter and critical-loads subpanel. Run your home’s essentials on sunshine day and night, shave We Energies 30¢/kWh peak rates, keep your EV fueled, and sail through multi-day Wisconsin blizzards without blinking.',
     included: [
@@ -147,6 +161,10 @@ export const TIERS = [
     priceCertified: 38600,
     installNote: 'Engineered right up to Wisconsin’s ≤ 20 kW Category 1 residential cap (zero standby fees)',
     gridRebateEligible: true,
+    outcomeBadge: 'Cover ~100% of Home + EVs + Heat Pumps',
+    coverageGist: 'Expect to cover ~95–100%+ of an entire all-electric SE WI home, dual EVs, and heat pumps (~24,000 kWh/yr).',
+    gridRole: 'Max-Cap Net-Metered Exporter',
+    paybackGist: 'Captures max $2,400 Focus on Energy rebate + banks/credits summer net-excess exports under We Energies ≤ 20 kW rules with zero standby fees.',
     summary:
       'Hit the maximum residential envelope under Wisconsin PSC 119 / We Energies Category 1 (≤ 20 kW) rules—full streamlined residential net metering with zero standby charges and the maximum $2,400 Focus on Energy rebate. Run an entire 200A all-electric home, cold-climate heat pumps, dual EV chargers, and central A/C on sunshine, backed by 45 kWh of heated 48V storage.',
     included: [
@@ -170,8 +188,8 @@ export const TIERS = [
     id: 'arcane-ultra',
     code: 'Tier 05 · ULTRA',
     name: 'The Cyber Wizard Ultra',
-    shortName: '24+ kW Sovereign Microgrid',
-    tagline: 'Shatter the 20 kW residential ceiling—your own private 26+ kW solar substation & microgrid.',
+    shortName: '26+ kW Sovereign Microgrid',
+    tagline: 'Shatter the 20 kW residential ceiling—your own private solar substation & grid-payback powerhouse.',
     image: ultraWizardImg,
     imageAlt: 'Cyber-wizard Electric Gnome in glowing emerald goggles conducting fractal energy above a triple-stack modular microgrid and solar array',
     solarKw: 26.4,
@@ -179,11 +197,15 @@ export const TIERS = [
     inverterKw: 28.0,
     priceOffgrid: 47500,
     priceCertified: 54200,
-    installNote: '> 20 kW Ultra Class · Parallel dual/triple hybrid towers · Pure off-grid or export-limited microgrid',
+    installNote: '> 20 kW Ultra Class · Parallel dual/triple hybrid towers · Pure off-grid or grid-payback microgrid',
     gridRebateEligible: true,
     isUltra: true,
+    outcomeBadge: 'Grid Payback Power-User & Zero-Ceiling Autonomy',
+    coverageGist: 'Produces ~32,200+ kWh/yr—wipe out massive estate/shop/compute bills AND export surplus power back to a tight grid.',
+    gridRole: 'Power Producer / Future VPP Ready',
+    paybackGist: 'Smart hedge as AI data centers drive +40% WI power demand: earn export credits today (We Energies CGS-NM / CGS-DS) and stay ready for high-value peak-dispatch & Virtual Power Plant payback programs.',
     summary:
-      'Built for estates, hobby farms, heavy workshops, multi-EV fleets, and home AI/compute labs that blow past the standard 20 kW residential ceiling. The Cyber Wizard Ultra stacks parallel hybrid inverters (28 kW+ continuous, 50+ kW surge) with 76.8 kWh+ of heated LiFePO4 battery towers and 26.4+ kW of ground-mount or barn-roof bifacial glass—deployable as a pure off-grid sovereign microgrid, zero-export powerhouse, or full Category 2 utility-interconnected system.',
+      'Built for estates, hobby farms, heavy workshops, multi-EV fleets, home AI/compute labs, and forward-looking energy power-users who want to blow past the 20 kW ceiling. Stack parallel hybrid inverters (28 kW+ continuous, 50+ kW surge) with 76.8 kWh+ of heated LiFePO4 battery towers and 26.4+ kW of bifacial glass—run completely sovereign off-grid OR operate as a high-capacity grid-payback microgrid selling surplus back as Wisconsin compute demand surges.',
     included: [
       '26.4 kW+ bifacial ground-mount, carport & roof solar array (scales to 40–60+ kW)',
       '76.8 kWh heated 48V LiFePO4 server-rack tower bank (15× modules, expandable to 150+ kWh)',
@@ -192,10 +214,10 @@ export const TIERS = [
       'Auto-start backup generator integration + optional zero-export or We Energies CGS-NM (> 20 kW) engineering',
     ],
     bestFor: [
+      'Becoming a grid payback power-user as AI compute demand makes peak power pricier',
       'Large SE Wisconsin properties, hobby farms, heated barns, and 400A estates',
       'Heavy-load workshops (welders, CNCs, compressors) & multi-EV households',
       'Home AI/compute racks & off-grid builders who want total utility sovereignty',
-      'Going way beyond 20 kW without waiting on commercial-style utility bottlenecks',
     ],
     carryForward:
       'Infinite Fractal Scaling: Because it runs on the exact same open 48V bus and standard MC4 solar architecture as Tier 01 through Tier 04, every single watt you ever bought from Electric Gnome plugs straight into The Cyber Wizard Ultra—and you can keep bolting on new 5 kW / 15 kWh wings forever.',

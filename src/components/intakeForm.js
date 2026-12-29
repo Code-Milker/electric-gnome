@@ -77,6 +77,7 @@ export function initIntakeForm() {
   const authBarEl = document.getElementById('planner-auth-bar');
   const savedBoxEl = document.getElementById('planner-saved-box');
   const savedListEl = document.getElementById('planner-saved-list');
+  const pipelineSummaryEl = document.getElementById('planner-pipeline-summary');
 
   if (!form || !countySelect || !tierSelect || !trackSelect) return null;
 
@@ -84,6 +85,19 @@ export function initIntakeForm() {
     estimatedNetCost: 11200,
     estimatedYear1Savings: 2050,
   };
+
+  function renderPipelineSummary() {
+    if (!pipelineSummaryEl) return;
+    const tier = TIERS.find((t) => t.id === tierSelect.value) || TIERS[1];
+    const trackShort = trackSelect.value === 'certified' ? 'UL-Certified (Grid-Ready)' : 'Off-Grid Value';
+    pipelineSummaryEl.innerHTML = `
+      <span class="pipe-pill"><strong>${escapeHtml(tier.code)}</strong> · ${escapeHtml(tier.name)}</span>
+      <span class="pipe-sep">→</span>
+      <span class="pipe-pill">${escapeHtml(trackShort)}</span>
+      <span class="pipe-sep">→</span>
+      <span class="pipe-pill is-accent">${usd.format(estimateState.estimatedNetCost)} net · ${usd.format(estimateState.estimatedYear1Savings)}/yr saved</span>
+    `;
+  }
 
   countySelect.innerHTML = SE_WI_COUNTIES.map(
     (county) => `<option value="${county}">${county}</option>`
@@ -98,10 +112,12 @@ export function initIntakeForm() {
     const tier = TIERS.find((t) => t.id === tierSelect.value) || TIERS[1];
     estimateState.estimatedNetCost =
       trackSelect.value === 'certified' ? tier.priceCertified : tier.priceOffgrid;
+    renderPipelineSummary();
   }
 
   tierSelect.addEventListener('change', updateDefaultEstimate);
   trackSelect.addEventListener('change', updateDefaultEstimate);
+  renderPipelineSummary();
 
   function showStatus(message, type = 'info', includeBrowserLink = false) {
     if (!statusEl) return;
@@ -385,11 +401,19 @@ export function initIntakeForm() {
   });
 
   return {
+    syncFromCalculator({ tierId, track, netCost, year1Savings }) {
+      if (tierId) tierSelect.value = tierId;
+      if (track) trackSelect.value = track;
+      if (typeof netCost === 'number') estimateState.estimatedNetCost = netCost;
+      if (typeof year1Savings === 'number') estimateState.estimatedYear1Savings = year1Savings;
+      renderPipelineSummary();
+    },
     prefill({ tierId, track, monthlyBill, weeklyMiles, netCost, year1Savings }) {
       if (tierId) tierSelect.value = tierId;
       if (track) trackSelect.value = track;
       if (typeof netCost === 'number') estimateState.estimatedNetCost = netCost;
       if (typeof year1Savings === 'number') estimateState.estimatedYear1Savings = year1Savings;
+      renderPipelineSummary();
       if (notesInput) {
         notesInput.value = `Configured via calculator: ~$${monthlyBill}/mo We Energies bill, ${weeklyMiles} mi/wk driving. Est. net system ~$${netCost.toLocaleString()}, est. Year-1 savings ~$${year1Savings.toLocaleString()}/yr.`;
       }

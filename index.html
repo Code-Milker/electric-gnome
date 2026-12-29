@@ -96,41 +96,41 @@
 
         <div class="container">
           <aside class="hero-ladder-dock" aria-label="Modular Upgrade Ladder Overview">
-            <div class="hero-aside-title">The 100% Carry-Forward Ladder</div>
-            <ol class="hero-ladder-grid">
-              <li>
+            <div class="hero-aside-title">The 5-Stage Modular Upgrade Ladder · Click Any Tier to Inspect</div>
+            <ol class="hero-ladder-grid" id="hero-ladder-grid">
+              <li data-hero-tier="dolly" tabindex="0" role="button">
                 <span class="step-code">01</span>
                 <div>
                   <span class="step-name">Spark Cart (Dolly Generator)</span>
-                  <span class="step-note">Roll-out 5 kWh solar power · Unbolts into a wall rack later</span>
+                  <span class="step-note">Roll-out 5 kWh backup · Unbolts into a wall rack later</span>
                 </div>
               </li>
-              <li>
+              <li data-hero-tier="ev-solar" tabindex="0" role="button">
                 <span class="step-code">02</span>
                 <div>
                   <span class="step-name">Off-Grid EV Solar Setup</span>
-                  <span class="step-note">Direct solar-to-EV charging · Zero utility red tape</span>
+                  <span class="step-note">Drive 100% on sunshine · Zero utility red tape</span>
                 </div>
               </li>
-              <li>
+              <li data-hero-tier="homestead" tabindex="0" role="button">
                 <span class="step-code">03</span>
                 <div>
                   <span class="step-name">Homestead Core</span>
-                  <span class="step-note">Stack 25 kWh + 12 kW hybrid for storm autonomy</span>
+                  <span class="step-note">Slash 65–85% of bills + blizzard storm autonomy</span>
                 </div>
               </li>
-              <li>
+              <li data-hero-tier="sovereign" tabindex="0" role="button">
                 <span class="step-code">04</span>
                 <div>
                   <span class="step-name">Residential Max (20 kW)</span>
-                  <span class="step-note">Max out WI ≤ 20 kW net metering + $2,400 rebate</span>
+                  <span class="step-note">Cover ~100% of home + EVs under WI ≤ 20 kW cap</span>
                 </div>
               </li>
-              <li class="step-ultra">
+              <li class="step-ultra" data-hero-tier="arcane-ultra" tabindex="0" role="button">
                 <span class="step-code">05 · ULTRA</span>
                 <div>
                   <span class="step-name">Cyber Wizard (26+ kW)</span>
-                  <span class="step-note">Break past 20 kW · Sovereign microgrid &amp; 76+ kWh</span>
+                  <span class="step-note">Grid payback power-user or sovereign microgrid</span>
                 </div>
               </li>
             </ol>
@@ -157,22 +157,35 @@
         </div>
       </section>
 
-      <!-- ===================== MODULAR TIERS ===================== -->
+      <!-- ===================== PIPELINE STAGE 01: MODULAR TIERS & OUTCOMES ===================== -->
+      <div class="pipeline-bridge" aria-hidden="true">
+        <div class="pipeline-rail"></div>
+        <span class="pipeline-node">Stage 01 · Pick Your Starting Tier &amp; Expected Outcome</span>
+      </div>
+
       <section class="section surface-birch" id="packages">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">Modular System Lineup</span>
-            <h2>A package for every starting point—engineered so nothing ever goes obsolete.</h2>
+            <span class="eyebrow">Stage 01 · Modular System Lineup</span>
+            <h2>Start where your budget fits—and know exactly what each plan unlocks.</h2>
             <p class="section-lead">
-              Most solar companies force you to buy a massive roof array on Day 1. We build on a shared 48V
-              battery bus, standard MC4 solar strings, and stackable hybrid inverters so a rolling dolly
-              generator or off-grid EV charger becomes the literal foundation of your future whole-home system.
+              Whether you just want blackout backup on wheels, 100% solar EV miles, a wiped-out electric bill, or
+              a &gt;20 kW grid-payback powerhouse—every tier shares one open 48V bus so nothing you buy ever goes
+              obsolete.
             </p>
           </div>
 
           <div class="tier-tabs reveal" id="tier-tabs" role="tablist" aria-label="Modular Solar Tiers"></div>
 
           <div class="tier-stage reveal" id="tier-stage" role="tabpanel" aria-live="polite"></div>
+
+          <div class="outcomes-block reveal">
+            <div class="outcomes-header">
+              <span class="mono outcomes-kicker">At a Glance · What You Can Do With Each Plan</span>
+              <span class="outcomes-sub">Click any outcome card to inspect its hardware &amp; sync the calculator below.</span>
+            </div>
+            <div class="outcomes-grid" id="tier-outcomes-strip"></div>
+          </div>
 
           <div class="upgrade-strip reveal">
             <div class="upgrade-strip-badge">Hardware Continuity Guarantee</div>
@@ -189,12 +202,17 @@
         </div>
       </section>
 
-      <!-- ===================== BATTERY CERTIFICATION TRACKS ===================== -->
+      <!-- ===================== PIPELINE STAGE 02: BATTERY CERTIFICATION TRACKS ===================== -->
+      <div class="pipeline-bridge" aria-hidden="true">
+        <div class="pipeline-rail"></div>
+        <span class="pipeline-node">Stage 02 · Choose Your Battery Certification Track</span>
+      </div>
+
       <section class="section surface-forest" id="battery-tracks">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">The Fork in the Trail</span>
-            <h2>Certified for future grid-tie, or Non-Certified for maximum off-grid storage.</h2>
+            <span class="eyebrow">Stage 02 · The Fork in the Trail</span>
+            <h2>Certified for future grid-tie &amp; payback, or Non-Certified for maximum off-grid storage.</h2>
             <p class="section-lead">
               When you start with an off-grid EV setup or dolly generator, the smartest decision you make is
               picking the right battery track up front. Same safe LiFePO4 chemistry—two distinct cost and
@@ -305,11 +323,16 @@
         </div>
       </section>
 
-      <!-- ===================== WHY MODULAR BEATS TURNKEY ===================== -->
+      <!-- ===================== PIPELINE STAGE 03: WHY MODULAR + SE WISCONSIN NOW ===================== -->
+      <div class="pipeline-bridge" aria-hidden="true">
+        <div class="pipeline-rail"></div>
+        <span class="pipeline-node">Stage 03 · Why Modular Beats Turnkey in SE Wisconsin</span>
+      </div>
+
       <section class="section surface-stone" id="why-modular">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">The Modular Advantage</span>
+            <span class="eyebrow">Stage 03 · The Modular Advantage</span>
             <h2>Why modular battery-inverters crush today’s “turnkey” solar quotes.</h2>
             <p class="section-lead">
               The traditional turnkey solar model is built around door-to-door commissions, 30% financing
@@ -461,15 +484,16 @@
               <div>
                 <div class="wi-stat-row">
                   <span class="wi-stat">+40% Demand</span>
-                  <span class="wi-stat-tag">AI &amp; Compute Surge</span>
+                  <span class="wi-stat-tag">AI Compute &amp; Grid Payback</span>
                 </div>
-                <h3 style="margin-top: 1rem;">Hyperscale AI data centers are reshaping the SE WI grid</h3>
+                <h3 style="margin-top: 1rem;">AI data centers are making local power—and grid payback—more valuable</h3>
                 <p style="margin-top: 0.7rem;">
                   Massive AI compute campuses across Mount Pleasant, Port Washington, and the I-94 corridor are
-                  driving an unprecedented load wave. The Wisconsin Public Service Commission projects statewide
-                  peak demand jumping roughly <strong>40% by 2032</strong> alongside WEC Energy Group’s record
-                  <strong>$37.5 billion</strong> generation and transmission buildout. Own your own local
-                  generation before the grid gets tighter.
+                  pushing Wisconsin peak demand up roughly <strong>40% by 2032</strong> alongside WEC Energy
+                  Group’s <strong>$37.5B</strong> grid buildout. Covering your own load shields you from hikes—and
+                  oversizing into <strong>Residential Max (20 kW)</strong> or <strong>Cyber Wizard Ultra (26+ kW)</strong>
+                  positions you as a <strong>grid-payback power-user</strong> as utilities value local surplus &amp;
+                  peak battery capacity more every year.
                 </p>
               </div>
             </article>
@@ -549,12 +573,17 @@
         </div>
       </section>
 
-      <!-- ===================== INTERACTIVE CALCULATOR ===================== -->
+      <!-- ===================== PIPELINE STAGE 04: INTERACTIVE CALCULATOR ===================== -->
+      <div class="pipeline-bridge" aria-hidden="true">
+        <div class="pipeline-rail"></div>
+        <span class="pipeline-node">Stage 04 · Dial In Your SE Wisconsin Savings &amp; Surplus</span>
+      </div>
+
       <section class="section surface-forest" id="calculator">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">SE Wisconsin Modular Estimator</span>
-            <h2>Run your real We Energies, EV fuel &amp; modular upgrade numbers.</h2>
+            <span class="eyebrow">Stage 04 · SE Wisconsin Modular Estimator</span>
+            <h2>Run your real We Energies, EV fuel &amp; grid-export numbers.</h2>
             <p class="section-lead">
               Pick a starting tier, flip between UL-Certified and Off-Grid Value batteries, and dial in your
               monthly electric bill and driving miles to see transparent equipment cost, rebates, and 10-year
@@ -618,12 +647,17 @@
         </div>
       </section>
 
-      <!-- ===================== SERVICE AREA & BUILD PLANNER ===================== -->
+      <!-- ===================== PIPELINE STAGE 05: BUILD PLANNER ===================== -->
+      <div class="pipeline-bridge" aria-hidden="true">
+        <div class="pipeline-rail"></div>
+        <span class="pipeline-node">Stage 05 · Lock In &amp; Save Your Modular Build Sheet</span>
+      </div>
+
       <section class="section surface-birch" id="planner">
         <div class="container">
           <div class="planner-grid">
             <div class="planner-intro reveal">
-              <span class="eyebrow">Summon the Gnomes</span>
+              <span class="eyebrow">Stage 05 · Summon the Gnomes</span>
               <h2>Build your Southeast Wisconsin modular solar roadmap.</h2>
               <p class="section-lead">
                 No pushy kitchen-table closers, no fake “today-only” discounts. Tell us where you want to start
@@ -649,6 +683,8 @@
             </div>
 
             <form class="planner-form reveal" id="planner-form">
+              <div class="planner-pipeline-summary" id="planner-pipeline-summary" aria-label="Selected pipeline configuration"></div>
+
               <div class="planner-auth-bar" id="planner-auth-bar"></div>
 
               <div class="form-row-2">

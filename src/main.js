@@ -45,9 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
     onSendToPlanner: (config) => {
       if (planner) planner.prefill(config);
     },
+    onStateChange: (config) => {
+      if (planner) planner.syncFromCalculator(config);
+    },
   });
 
-  initTierExplorer({
+  const explorer = initTierExplorer({
     onSelectForCalculator: (tierId) => {
       if (calculator) calculator.setTier(tierId);
     },
@@ -58,4 +61,29 @@ document.addEventListener('DOMContentLoaded', () => {
       if (calculator) calculator.setTrack(track);
     },
   });
+
+  // Wire clickable Hero 5-Tier Ladder items directly into Stage 01 Tier Explorer + Calculator
+  const heroLadder = document.getElementById('hero-ladder-grid');
+  if (heroLadder && explorer) {
+    const activateHeroTier = (el) => {
+      const tierId = el?.dataset?.heroTier;
+      if (!tierId) return;
+      explorer.selectTier(tierId);
+      const pkgSection = document.getElementById('packages');
+      if (pkgSection) pkgSection.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    heroLadder.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-hero-tier]');
+      if (item) activateHeroTier(item);
+    });
+
+    heroLadder.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const item = e.target.closest('[data-hero-tier]');
+      if (!item) return;
+      e.preventDefault();
+      activateHeroTier(item);
+    });
+  }
 });

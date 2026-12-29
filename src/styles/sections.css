@@ -1796,3 +1796,296 @@ input[type='range'] {
     font-size: 0.94rem;
   }
 }
+
+/* =====================
+   UNIFIED 5-STAGE POWER PIPELINE CONNECTORS & OUTCOMES
+   ===================== */
+.pipeline-bridge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 0.35rem 0.25rem;
+  pointer-events: none;
+}
+
+.pipeline-rail {
+  width: 3px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(255, 202, 71, 0.25) 0%, #ffca47 55%, #33d17a 100%);
+  border-radius: 99px;
+  box-shadow: 0 0 12px rgba(255, 202, 71, 0.35);
+}
+
+.pipeline-node {
+  margin-top: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 1rem;
+  background: rgba(8, 23, 16, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 202, 71, 0.48);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-300);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  max-width: calc(100% - 2rem);
+}
+
+.pipeline-node::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--spruce-400);
+  flex-shrink: 0;
+}
+
+/* Clickable Hero Ladder Items */
+.hero-ladder-grid li[data-hero-tier] {
+  cursor: pointer;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.hero-ladder-grid li[data-hero-tier]:hover,
+.hero-ladder-grid li[data-hero-tier]:focus-visible {
+  background: rgba(105, 235, 159, 0.14);
+  transform: translateY(-2px);
+}
+
+/* Tier Card Outcome Gist Callout */
+.tier-outcome-box {
+  margin-top: 1.1rem;
+  padding: 1rem 1.15rem;
+  background: linear-gradient(135deg, #f3faf5 0%, #fffaf0 100%);
+  border: 1px solid rgba(25, 140, 78, 0.25);
+  border-left: 4px solid var(--copper-500);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.tier-outcome-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.tier-outcome-pill {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.tier-outcome-role {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--spruce-700);
+  background: var(--spruce-100);
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+}
+
+.tier-outcome-gist {
+  font-size: 0.92rem;
+  color: var(--ink-dark);
+  line-height: 1.5;
+}
+
+.tier-outcome-payback {
+  font-size: 0.85rem;
+  color: var(--ink-dark-muted);
+  margin-top: 0.35rem;
+  line-height: 1.48;
+}
+
+/* At-a-Glance 5-Plan Outcome Strip */
+.outcomes-block {
+  margin-top: 1.65rem;
+  background: rgba(8, 23, 16, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(105, 235, 159, 0.24);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 1.65rem);
+  box-shadow: var(--shadow-dark);
+}
+
+.outcomes-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 1.05rem;
+}
+
+.outcomes-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-300);
+}
+
+.outcomes-sub {
+  font-size: 0.83rem;
+  color: var(--ink-light-muted);
+}
+
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.outcome-card {
+  text-align: left;
+  background: rgba(19, 47, 33, 0.9);
+  border: 1px solid rgba(247, 245, 236, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: var(--ink-light);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+  min-width: 0;
+}
+
+.outcome-card:hover {
+  border-color: rgba(105, 235, 159, 0.55);
+  transform: translateY(-2px);
+}
+
+.outcome-card.is-active {
+  background: var(--birch-50);
+  color: var(--ink-dark);
+  border-color: var(--amber-300);
+  box-shadow: var(--shadow-md);
+}
+
+.outcome-card.is-ultra {
+  border-color: rgba(255, 202, 71, 0.48);
+}
+
+.outcome-code {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--spruce-300);
+}
+
+.outcome-card.is-ultra .outcome-code {
+  color: var(--amber-300);
+}
+
+.outcome-card.is-active .outcome-code {
+  color: var(--copper-600);
+}
+
+.outcome-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.outcome-desc {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-light-muted);
+  flex: 1;
+}
+
+.outcome-card.is-active .outcome-desc {
+  color: var(--ink-dark-muted);
+}
+
+.outcome-role {
+  font-size: 0.69rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--amber-300);
+  margin-top: 0.25rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(247, 245, 236, 0.12);
+}
+
+.outcome-card.is-active .outcome-role {
+  color: var(--spruce-700);
+  border-top-color: var(--border-light);
+}
+
+/* Calculator Outcome Subline */
+.calc-res-outcome {
+  margin-top: 0.45rem;
+  font-size: 0.87rem;
+  color: var(--spruce-700);
+  line-height: 1.45;
+}
+
+/* Live Pipeline Summary Strip Inside Build Planner */
+.planner-pipeline-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--forest-900);
+  color: var(--ink-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.pipe-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.pipe-pill.is-accent {
+  color: var(--amber-300);
+  font-weight: 600;
+}
+
+.pipe-sep {
+  color: var(--spruce-300);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 1120px) {
+  .outcomes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .outcome-card.is-ultra {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .outcomes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pipeline-rail {
+    height: 24px;
+  }
+  .pipeline-node {
+    font-size: 0.66rem;
+    padding: 0.36rem 0.8rem;
+  }
+}
+

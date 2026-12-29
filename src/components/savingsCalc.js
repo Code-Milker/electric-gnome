@@ -10,7 +10,7 @@ const num = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 });
 
-export function initSavingsCalculator({ onSendToPlanner }) {
+export function initSavingsCalculator({ onSendToPlanner, onStateChange }) {
   const tierGroup = document.getElementById('calc-tier-group');
   const trackGroup = document.getElementById('calc-track-group');
   const billInput = document.getElementById('calc-bill');
@@ -78,7 +78,7 @@ export function initSavingsCalculator({ onSendToPlanner }) {
     const tier = TIERS.find((t) => t.id === state.tierId) || TIERS[1];
     const baseCost = state.track === 'certified' ? tier.priceCertified : tier.priceOffgrid;
 
-    // Wisconsin 100% solar equipment sales tax exemption (~65% of system cost is hardware)
+    // Wisconsin 100% solar equipment sales tax exemption (~68% of system cost is hardware)
     const equipmentPortion = baseCost * 0.68;
     const wiSalesTaxSaved = Math.round(equipmentPortion * SE_WI_CONSTANTS.wiSalesTaxRate);
 
@@ -93,25 +93,31 @@ export function initSavingsCalculator({ onSendToPlanner }) {
     // Annual solar energy generated in SE Wisconsin (kWh)
     const annualSolarKwh = Math.round(tier.solarKw * SE_WI_CONSTANTS.wiSolarYieldPerKw);
 
-    // EV energy demand from weekly miles
+    // EV & home energy demand
     const annualMiles = state.weeklyMiles * 52;
     const annualEvKwhNeeded = annualMiles / SE_WI_CONSTANTS.evMilesPerKwh;
+    const annualHomeKwhNeeded = (state.monthlyBill * 12) / SE_WI_CONSTANTS.weEnergiesRate2026;
 
-    // Allocate solar kWh between EV charging and home We Energies bill offset
     let evSolarKwh = 0;
     let homeSolarKwh = 0;
 
     if (tier.id === 'ev-solar') {
       evSolarKwh = Math.min(annualSolarKwh, annualEvKwhNeeded);
-      homeSolarKwh = Math.max(0, annualSolarKwh - evSolarKwh) * 0.75;
+      homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh) * 0.75, annualHomeKwhNeeded);
     } else if (tier.id === 'dolly') {
       evSolarKwh = Math.min(annualSolarKwh * 0.4, annualEvKwhNeeded);
-      homeSolarKwh = Math.max(0, annualSolarKwh - evSolarKwh);
+      homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh), annualHomeKwhNeeded);
     } else {
       evSolarKwh = Math.min(annualSolarKwh * 0.45, annualEvKwhNeeded);
-      const annualHomeKwh = (state.monthlyBill * 12) / SE_WI_CONSTANTS.weEnergiesRate2026;
-      homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh), annualHomeKwh);
+      homeSolarKwh = Math.min(Math.max(0, annualSolarKwh - evSolarKwh), annualHomeKwhNeeded);
     }
+
+    // Any remaining surplus solar energy (especially on Residential Max 20 kW and Cyber Wizard Ultra >20 kW)
+    const surplusExportKwh = Math.max(0, Math.round(annualSolarKwh - evSolarKwh - homeSolarKwh));
+    const exportCreditEligible = state.track === 'certified' && tier.gridRebateEligible && surplusExportKwh > 0;
+    const year1ExportCredit = exportCreditEligible
+      ? Math.round(surplusExportKwh * SE_WI_CONSTANTS.weEnergiesAvoidedExportRate)
+      : 0;
 
     // Value of EV solar miles (vs. gasoline if replacing gas car, else vs. We Energies rate)
     const solarEvMiles = evSolarKwh * SE_WI_CONSTANTS.evMilesPerKwh;
@@ -121,12 +127,16 @@ export function initSavingsCalculator({ onSendToPlanner }) {
 
     const year1EvSavings = Math.round(evSolarKwh * evValuePerKwh);
 
-    // Home savings value (includes modest peak-shaving uplift for larger battery banks)
+    // Home savings value (includes modest TOU peak-shaving uplift for larger battery banks)
     const effectiveHomeRate =
       tier.batteryKwh >= 20 ? SE_WI_CONSTANTS.weEnergiesRate2026 * 1.12 : SE_WI_CONSTANTS.weEnergiesRate2026;
     const year1HomeSavings = Math.round(homeSolarKwh * effectiveHomeRate);
 
-    const year1TotalSavings = year1EvSavings + year1HomeSavings;
+    const year1TotalSavings = year1EvSavings + year1HomeSavings + year1ExportCredit;
+
+    // Coverage % of combined home + EV load
+    const totalNeededKwh = Math.max(1, annualHomeKwhNeeded + annualEvKwhNeeded);
+    const loadCoveragePct = Math.min(100, Math.round(((evSolarKwh + homeSolarKwh) / totalNeededKwh) * 100));
 
     // 10-year cumulative savings assuming 5.5%/yr utility & fuel inflation
     let tenYearSavings = 0;
@@ -144,7 +154,6 @@ export function initSavingsCalculator({ onSendToPlanner }) {
       }
     }
 
-    const tenYearNetGain = Math.round(tenYearSavings - netCost);
     const futureRebateNote =
       !rebateEligibleNow && state.track === 'certified'
         ? `When you later tie this UL-certified system into We Energies, your upgraded array unlocks up to $2,400 in Focus on Energy rebates.`
@@ -162,9 +171,12 @@ export function initSavingsCalculator({ onSendToPlanner }) {
       solarEvMiles: Math.round(solarEvMiles),
       year1EvSavings,
       year1HomeSavings,
+      surplusExportKwh,
+      year1ExportCredit,
+      exportCreditEligible,
       year1TotalSavings,
+      loadCoveragePct,
       tenYearSavings: Math.round(tenYearSavings),
-      tenYearNetGain,
       paybackYears: paybackYears || '15+',
       futureRebateNote,
     };
@@ -178,10 +190,37 @@ export function initSavingsCalculator({ onSendToPlanner }) {
     const trackLabel =
       state.track === 'certified' ? 'UL-Certified (Grid-Upgrade Ready)' : 'Off-Grid Value (Non-Certified LiFePO4)';
 
+    if (onStateChange) {
+      onStateChange({
+        tierId: state.tierId,
+        tierName: `${r.tier.code} · ${r.tier.name}`,
+        track: state.track,
+        monthlyBill: state.monthlyBill,
+        weeklyMiles: state.weeklyMiles,
+        netCost: r.netCost,
+        year1Savings: r.year1TotalSavings,
+        outcomeBadge: r.tier.outcomeBadge,
+      });
+    }
+
+    const surplusRow =
+      r.surplusExportKwh > 250
+        ? `
+        <li>
+          <span>Surplus power-user headroom (${num.format(r.surplusExportKwh)} kWh/yr)</span>
+          <span class="val is-credit">${
+            r.exportCreditEligible
+              ? `+${usd.format(r.year1ExportCredit)}/yr export credit`
+              : 'Ready for heat pump / 2nd EV / shop'
+          }</span>
+        </li>`
+        : '';
+
     resultsEl.innerHTML = `
       <div class="calc-res-header">
         <div class="calc-res-kicker">${r.tier.code} · ${trackLabel}</div>
         <h3 class="calc-res-title">${r.tier.name} Estimate</h3>
+        <p class="calc-res-outcome"><strong>Plan Gist:</strong> ${r.tier.outcomeBadge} — offsets ~${r.loadCoveragePct}% of your dialed-in home + EV energy.</p>
       </div>
 
       <div class="calc-headline-numbers">
@@ -222,6 +261,7 @@ export function initSavingsCalculator({ onSendToPlanner }) {
           <span>We Energies bill offset (@ 19.3¢/kWh + peak shaving)</span>
           <span class="val is-credit">${usd.format(r.year1HomeSavings)} / yr</span>
         </li>
+        ${surplusRow}
         <li>
           <span>10-yr projected savings (5.5%/yr rate escalation)</span>
           <span class="val is-credit">${usd.format(r.tenYearSavings)}</span>
@@ -237,11 +277,11 @@ export function initSavingsCalculator({ onSendToPlanner }) {
       </div>
 
       <button type="button" class="btn btn-primary" id="calc-to-planner-btn" style="width: 100%;">
-        Send Config to Build Planner →
+        Step 05: Lock Into Your Build Sheet →
       </button>
 
       <p class="calc-disclaimer">
-        Illustrative SE Wisconsin estimate based on 2026 We Energies Rg-1 energy charge ($0.1934/kWh), 1,220 kWh/kW/yr local solar yield, $3.25/gal gasoline vs. 27 MPG vehicle, and 2026 Focus on Energy terms ($600/kW up to $2,400; requires pre-install reservation). Exact pricing confirmed on site.
+        Illustrative SE Wisconsin estimate based on 2026 We Energies Rg-1 energy charge ($0.1934/kWh), CGS-NM avoided-cost export baseline ($0.04/kWh), 1,220 kWh/kW/yr local solar yield, $3.25/gal gasoline vs. 27 MPG vehicle, and 2026 Focus on Energy terms ($600/kW up to $2,400; requires pre-install reservation). Exact pricing confirmed on site.
       </p>
     `;
 
