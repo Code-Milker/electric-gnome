@@ -84,21 +84,30 @@ export function initIntakeForm() {
   const estimateState = {
     estimatedNetCost: 11200,
     estimatedYear1Savings: 2050,
+    customBuildLabel: '',
   };
 
   function renderPipelineSummary() {
     if (!pipelineSummaryEl) return;
     const tier = TIERS.find((t) => t.id === tierSelect.value) || TIERS[1];
     const trackShort = trackSelect.value === 'certified' ? 'UL-Certified (Grid-Ready)' : 'Off-Grid Value';
-    const costLabel = tier.isUltra
-      ? `${usd.format(estimateState.estimatedNetCost)}–???`
-      : `${usd.format(estimateState.estimatedNetCost)} net`;
+    const costLabel =
+      !estimateState.customBuildLabel && tier.isUltra
+        ? `${usd.format(estimateState.estimatedNetCost)}–???`
+        : `${usd.format(estimateState.estimatedNetCost)} net`;
+    const packagePill = estimateState.customBuildLabel
+      ? `<strong>Build Items</strong> · ${escapeHtml(estimateState.customBuildLabel)}`
+      : `<strong>${escapeHtml(tier.code)}</strong> · ${escapeHtml(tier.name)}`;
     pipelineSummaryEl.innerHTML = `
-      <span class="pipe-pill"><strong>${escapeHtml(tier.code)}</strong> · ${escapeHtml(tier.name)}</span>
+      <span class="pipe-pill">${packagePill}</span>
       <span class="pipe-sep">→</span>
       <span class="pipe-pill">${escapeHtml(trackShort)}</span>
       <span class="pipe-sep">→</span>
-      <span class="pipe-pill is-accent">${costLabel} · ${usd.format(estimateState.estimatedYear1Savings)}+/yr saved</span>
+      <span class="pipe-pill is-accent">${costLabel}${
+        estimateState.estimatedYear1Savings > 0
+          ? ` · ${usd.format(estimateState.estimatedYear1Savings)}${tier.isUltra && !estimateState.customBuildLabel ? '+' : ''}/yr saved`
+          : ''
+      }</span>
     `;
   }
 
@@ -404,21 +413,34 @@ export function initIntakeForm() {
   });
 
   return {
-    syncFromCalculator({ tierId, track, netCost, year1Savings }) {
+    syncFromCalculator({ tierId, track, netCost, year1Savings, isCustomBuild, tierName }) {
       if (tierId) tierSelect.value = tierId;
       if (track) trackSelect.value = track;
       if (typeof netCost === 'number') estimateState.estimatedNetCost = netCost;
       if (typeof year1Savings === 'number') estimateState.estimatedYear1Savings = year1Savings;
+      estimateState.customBuildLabel = isCustomBuild ? tierName.replace(/^Custom Build\s*\((.*)\)$/, '$1') : '';
       renderPipelineSummary();
     },
-    prefill({ tierId, track, monthlyBill, weeklyMiles, netCost, year1Savings }) {
+    prefill({ tierId, track, monthlyBill, weeklyMiles, netCost, year1Savings, customSummary }) {
       if (tierId) tierSelect.value = tierId;
       if (track) trackSelect.value = track;
       if (typeof netCost === 'number') estimateState.estimatedNetCost = netCost;
       if (typeof year1Savings === 'number') estimateState.estimatedYear1Savings = year1Savings;
+      if (customSummary) {
+        estimateState.customBuildLabel = 'Custom Stack';
+      } else {
+        estimateState.customBuildLabel = '';
+      }
       renderPipelineSummary();
       if (notesInput) {
-        notesInput.value = `Configured via calculator: ~$${monthlyBill}/mo We Energies bill, ${weeklyMiles} mi/wk driving. Est. net system ~$${netCost.toLocaleString()}, est. Year-1 savings ~$${year1Savings.toLocaleString()}/yr.`;
+        if (customSummary) {
+          notesInput.value = `Custom Build Items: ${customSummary}. Est. net cost ~$${netCost.toLocaleString()} (~$${monthlyBill}/mo We Energies bill, ${weeklyMiles} mi/wk driving).`.slice(
+            0,
+            980
+          );
+        } else {
+          notesInput.value = `Configured via calculator: ~$${monthlyBill}/mo We Energies bill, ${weeklyMiles} mi/wk driving. Est. net system ~$${netCost.toLocaleString()}, est. Year-1 savings ~$${year1Savings.toLocaleString()}/yr.`;
+        }
       }
     },
   };

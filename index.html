@@ -516,21 +516,55 @@
         <div class="container">
           <div class="section-header reveal">
             <span class="eyebrow">Stage 04 · SE Wisconsin Modular Estimator</span>
-            <h2>Run your real We Energies, EV fuel &amp; grid-export numbers.</h2>
+            <h2>Price a full package—or stack individual build items à la carte.</h2>
             <p class="section-lead">
-              Pick a starting tier, flip between UL-Certified and Off-Grid Value batteries, and dial in your
-              monthly electric bill and driving miles to see transparent equipment cost, rebates, and 10-year
-              savings.
+              Toggle between complete modular tiers and individual hardware blocks (solar strings, 48V battery
+              bricks, inverters, dolly frames, and EV circuits) to see transparent line-item costs, rebates,
+              and 10-year SE Wisconsin savings.
             </p>
           </div>
 
           <div class="calc-layout reveal">
             <div class="calc-controls">
-              <div class="calc-group">
+              <div class="calc-mode-tabs" id="calc-mode-tabs" role="tablist" aria-label="Calculator pricing mode">
+                <button
+                  type="button"
+                  class="calc-mode-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-calc-mode="package"
+                >
+                  <strong>Full Package</strong>
+                  <span>Compare the 5 modular tiers</span>
+                </button>
+                <button
+                  type="button"
+                  class="calc-mode-btn"
+                  role="tab"
+                  aria-selected="false"
+                  data-calc-mode="items"
+                >
+                  <strong>Build Items &amp; kW/kWh</strong>
+                  <span>Dial custom kW, kWh &amp; add-ons</span>
+                </button>
+              </div>
+
+              <div class="calc-group" id="calc-package-panel">
                 <div class="calc-group-title">
-                  <span>1. Choose Your Starting Package</span>
+                  <span>1. Choose Your Full Package</span>
                 </div>
                 <div class="calc-pill-group" id="calc-tier-group"></div>
+              </div>
+
+              <div class="calc-group is-hidden" id="calc-items-panel">
+                <div class="calc-group-title">
+                  <span>1. Set Custom kW, kWh &amp; Build Items</span>
+                  <span class="calc-readout" id="calc-custom-totals">4.4 kW · 15.4 kWh</span>
+                </div>
+                <div class="calc-preset-row" id="calc-preset-row" aria-label="Quick-load build item presets"></div>
+                <div class="item-builder-list" id="calc-stepper-list"></div>
+                <div class="calc-addon-heading">Modular Add-Ons &amp; Installation</div>
+                <div class="item-addon-grid" id="calc-addon-list"></div>
               </div>
 
               <div class="calc-group">

@@ -276,3 +276,138 @@ export const SE_WI_COUNTIES = [
   'Washington County',
   'Walworth County',
 ];
+
+export const BUILD_STEPPER_ITEMS = [
+  {
+    id: 'solarBlocks',
+    name: '2.2 kW Bifacial Solar Block',
+    meta: 'Panels + racking + MC4 leads',
+    unitCostOffgrid: 1450,
+    unitCostCertified: 1450,
+    solarKw: 2.2,
+    batteryKwh: 0,
+    inverterKw: 0,
+    max: 45,
+    unitLabel: 'blocks',
+  },
+  {
+    id: 'batteryBricks',
+    name: '5.12 kWh 48V LiFePO4 Battery Brick',
+    meta: 'Server-rack module (Track A UL-Cert or Track B Off-Grid)',
+    unitCostOffgrid: 1280,
+    unitCostCertified: 1950,
+    solarKw: 0,
+    batteryKwh: 5.12,
+    inverterKw: 0,
+    max: 40,
+    unitLabel: 'bricks',
+  },
+  {
+    id: 'inverter3k',
+    name: '3 kW / 120V Portable Hybrid Inverter',
+    meta: 'Pure-sine MPPT · Ideal for Dolly Cart & shed backup',
+    unitCostOffgrid: 950,
+    unitCostCertified: 1050,
+    solarKw: 0,
+    batteryKwh: 0,
+    inverterKw: 3.0,
+    max: 4,
+    unitLabel: 'units',
+  },
+  {
+    id: 'inverter6k',
+    name: '6.5 kW Split-Phase 240V Hybrid Inverter',
+    meta: 'Parallel-ready · Dedicated EV & garage hybrid',
+    unitCostOffgrid: 2100,
+    unitCostCertified: 2450,
+    solarKw: 0,
+    batteryKwh: 0,
+    inverterKw: 6.5,
+    max: 6,
+    unitLabel: 'units',
+  },
+  {
+    id: 'inverter12k',
+    name: '12 kW / 200A Whole-Home Hybrid Inverter',
+    meta: 'Stackable in parallel for 20 kW Max or 24+ kW Ultra',
+    unitCostOffgrid: 3850,
+    unitCostCertified: 4450,
+    solarKw: 0,
+    batteryKwh: 0,
+    inverterKw: 12.0,
+    max: 8,
+    unitLabel: 'units',
+  },
+];
+
+export const BUILD_ADDON_ITEMS = [
+  {
+    id: 'dollyFrame',
+    name: 'Steel Rolling Dolly Frame + Pneumatic Tires',
+    cost: 550,
+  },
+  {
+    id: 'evCircuit',
+    name: 'Dedicated 240V Level 2 EV Charger Circuit',
+    cost: 950,
+  },
+  {
+    id: 'transferPanel',
+    name: 'Critical-Loads Transfer Subpanel & Breakers',
+    cost: 1350,
+  },
+  {
+    id: 'coldKit',
+    name: 'Sub-Zero WI Heated Battery Enclosure Kit',
+    cost: 550,
+  },
+  {
+    id: 'carportStructure',
+    name: 'Timber & Steel Solar Carport Structure',
+    cost: 3600,
+  },
+];
+
+export const TIER_PRESET_ITEMS = {
+  dolly: {
+    solarBlocks: 1,
+    batteryBricks: 1,
+    inverter3k: 1,
+    inverter6k: 0,
+    inverter12k: 0,
+    addons: ['dollyFrame'],
+  },
+  'ev-solar': {
+    solarBlocks: 2,
+    batteryBricks: 3,
+    inverter3k: 0,
+    inverter6k: 1,
+    inverter12k: 0,
+    addons: ['evCircuit'],
+  },
+  homestead: {
+    solarBlocks: 4,
+    batteryBricks: 5,
+    inverter3k: 0,
+    inverter6k: 0,
+    inverter12k: 1,
+    addons: ['evCircuit', 'transferPanel'],
+  },
+  sovereign: {
+    solarBlocks: 9,
+    batteryBricks: 9,
+    inverter3k: 0,
+    inverter6k: 0,
+    inverter12k: 2,
+    addons: ['evCircuit', 'transferPanel', 'coldKit'],
+  },
+  'arcane-ultra': {
+    solarBlocks: 11,
+    batteryBricks: 15,
+    inverter3k: 0,
+    inverter6k: 0,
+    inverter12k: 3,
+    addons: ['evCircuit', 'transferPanel', 'coldKit'],
+  },
+};
+

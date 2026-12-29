@@ -1,7 +1,7 @@
 /**
- * Swipeable Left/Right Split Turnkey Comparison Carousel
- * Compact horizontal scroll-snap deck with touch swipe, mouse drag,
- * Prev/Next controls, and live slide indicators.
+ * Mobile-First Swipeable Left/Right Split Turnkey Comparison Carousel
+ * Peek-card horizontal scroll-snap deck on mobile with dedicated VS header seam,
+ * scannable punchy copy, segmented progress bar, touch swipe, and mouse drag.
  */
 
 const COMPARISONS = [
@@ -10,50 +10,60 @@ const COMPARISONS = [
     category: 'Entry Cost & Financing',
     turnkeyTitle: '$38K–$65K All-or-Nothing',
     turnkeyBody:
-      'Huge lump-sum quotes padded with 25–35% hidden loan dealer fees or 25-year leases that complicate selling your home.',
-    gnomeTitle: 'Start at $3,250 · Zero Dealer Fees',
+      'Huge lump-sum quotes padded with 25–35% hidden loan dealer fees or 25-year leases.',
+    turnkeyChip: '25–35% Dealer Fees',
+    gnomeTitle: 'Start at $3,250 · Scale Anytime',
     gnomeBody:
-      'Transparent line-item hardware + local labor. Start with a Spark Cart or EV Solar ($9.4K) and scale on your own cash-flow timeline.',
+      'Line-item hardware + local labor. Start with a Spark Cart or EV Solar ($9.4K) on your timeline.',
+    gnomeChip: 'Zero Dealer Markup',
   },
   {
     num: '02',
     category: 'Blackout & Storm Power',
-    turnkeyTitle: 'Shuts Off When the Grid Drops',
+    turnkeyTitle: 'Goes Dark in Outages',
     turnkeyBody:
-      'Standard grid-tied string & microinverter installs go dark in an outage unless you bolt on a $14,000+ proprietary battery wall.',
+      'Standard grid-tied installs shut off during storms unless you add a $14K+ locked battery wall.',
+    turnkeyChip: 'No Native Backup',
     gnomeTitle: 'Battery-Native From Day 1',
     gnomeBody:
-      'Every modular hybrid inverter runs solar + 48V LiFePO4 storage natively with <10ms automatic switchover during Wisconsin storms.',
+      'Every hybrid inverter runs 48V LiFePO4 storage natively with <10ms storm switchover.',
+    gnomeChip: '<10ms Auto Backup',
   },
   {
     num: '03',
     category: 'Adding Capacity Later',
-    turnkeyTitle: 'Locked & Painful to Expand',
+    turnkeyTitle: 'Locked & Hard to Expand',
     turnkeyBody:
-      'Closed cloud ecosystems and proprietary microinverters often force separate sub-systems or full swaps when you add an EV or heat pump.',
+      'Proprietary cloud inverters force separate sub-systems or full swaps when you add an EV or heat pump.',
+    turnkeyChip: 'Vendor Lock-In',
     gnomeTitle: 'Open 48V Bus · Plug & Stack',
     gnomeBody:
-      'Standard 48V server-rack batteries + MC4 solar strings. Slide another 5.12 kWh brick into the rack or add a carport string in an afternoon.',
+      'Slide another 5.12 kWh brick into the rack or tie in another solar string in an afternoon.',
+    gnomeChip: '100% Carry-Forward',
   },
   {
     num: '04',
     category: 'Long-Term Serviceability',
-    turnkeyTitle: 'Orphaned Proprietary Walls',
+    turnkeyTitle: 'Orphaned Sealed Hardware',
     turnkeyBody:
-      'If a national sales dealer folds or sunsets an app/battery generation, you are stuck with sealed hardware nobody local can service.',
+      'If a national dealer folds or sunsets an app generation, you are stuck with unserviceable gear.',
+    turnkeyChip: 'Cloud Dependent',
     gnomeTitle: '15-Minute Module Swaps',
     gnomeBody:
-      'Field-serviceable hybrid inverters, breakers, and rack modules. Swap or expand any single brick cleanly without disturbing the rest of the array.',
+      'Standardized breakers, inverters & rack bricks—swap any single unit without touching the array.',
+    gnomeChip: 'Open Local Control',
   },
   {
     num: '05',
     category: 'Speed to Power',
-    turnkeyTitle: '3–6 Months in Utility Queues',
+    turnkeyTitle: '3–6 Month Utility Wait',
     turnkeyBody:
-      'Months waiting on utility engineering reviews, meter swaps, and permission-to-operate emails before a single watt ever flows.',
-    gnomeTitle: 'Generate & Charge Immediately',
+      'Months stuck in utility engineering and permission-to-operate queues before 1 watt flows.',
+    turnkeyChip: 'Red-Tape Delays',
+    gnomeTitle: 'Make Power on Day 1',
     gnomeBody:
-      'Off-grid Spark Cart and EV Solar setups make power on Day 1—zero utility bottleneck holding your panels or EV miles hostage.',
+      'Off-grid Spark Cart and EV Solar setups generate and charge immediately with zero utility wait.',
+    gnomeChip: 'Instant Generation',
   },
 ];
 
@@ -68,29 +78,62 @@ export function initTurnkeyCarousel() {
         <span class="compare-active-cat" id="compare-active-cat">${COMPARISONS[0].category}</span>
       </div>
       <div class="compare-controls">
-        <span class="mono compare-hint" aria-hidden="true">Swipe ↔</span>
         <button type="button" class="compare-nav-btn" id="compare-prev" aria-label="Previous comparison">←</button>
         <button type="button" class="compare-nav-btn" id="compare-next" aria-label="Next comparison">→</button>
       </div>
+    </div>
+
+    <div class="compare-progress-track" id="compare-progress" role="tablist" aria-label="Comparison topics">
+      ${COMPARISONS.map(
+        (item, idx) => `
+        <button
+          type="button"
+          class="compare-seg ${idx === 0 ? 'is-active' : ''}"
+          role="tab"
+          aria-selected="${idx === 0 ? 'true' : 'false'}"
+          aria-label="Slide ${idx + 1}: ${item.category}"
+          data-dot-index="${idx}"
+        >
+          <span class="compare-seg-bar"></span>
+          <span class="compare-seg-label">${item.category}</span>
+        </button>
+      `
+      ).join('')}
     </div>
 
     <div class="compare-viewport" id="compare-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Traditional Turnkey vs Electric Gnome Modular">
       ${COMPARISONS.map(
         (item, idx) => `
         <article class="compare-slide" data-slide-index="${idx}" aria-label="${item.category} (${idx + 1} of ${COMPARISONS.length})">
-          <div class="compare-split">
-            <div class="compare-side is-turnkey">
-              <span class="mono compare-side-label">Traditional “Turnkey”</span>
-              <h3 class="compare-side-title">${item.turnkeyTitle}</h3>
-              <p class="compare-side-body">${item.turnkeyBody}</p>
+          <div class="compare-card">
+            <div class="compare-card-head">
+              <div class="compare-head-half is-turnkey">
+                <span class="compare-head-icon" aria-hidden="true">✕</span>
+                <span>Turnkey Quote</span>
+              </div>
+              <div class="compare-vs-badge" aria-hidden="true">VS</div>
+              <div class="compare-head-half is-gnome">
+                <span class="compare-head-icon" aria-hidden="true">✓</span>
+                <span>Electric Gnome</span>
+              </div>
             </div>
 
-            <div class="compare-vs-badge" aria-hidden="true">VS</div>
+            <div class="compare-split">
+              <div class="compare-side is-turnkey">
+                <div>
+                  <h3 class="compare-side-title">${item.turnkeyTitle}</h3>
+                  <p class="compare-side-body">${item.turnkeyBody}</p>
+                </div>
+                <span class="mono compare-chip is-turnkey">${item.turnkeyChip}</span>
+              </div>
 
-            <div class="compare-side is-gnome">
-              <span class="mono compare-side-label">Electric Gnome Modular</span>
-              <h3 class="compare-side-title">${item.gnomeTitle}</h3>
-              <p class="compare-side-body">${item.gnomeBody}</p>
+              <div class="compare-side is-gnome">
+                <div>
+                  <h3 class="compare-side-title">${item.gnomeTitle}</h3>
+                  <p class="compare-side-body">${item.gnomeBody}</p>
+                </div>
+                <span class="mono compare-chip is-gnome">${item.gnomeChip}</span>
+              </div>
             </div>
           </div>
         </article>
@@ -98,32 +141,20 @@ export function initTurnkeyCarousel() {
       ).join('')}
     </div>
 
-    <div class="compare-dots" id="compare-dots" role="tablist" aria-label="Comparison topics">
-      ${COMPARISONS.map(
-        (item, idx) => `
-        <button
-          type="button"
-          class="compare-dot ${idx === 0 ? 'is-active' : ''}"
-          role="tab"
-          aria-selected="${idx === 0 ? 'true' : 'false'}"
-          aria-label="Slide ${idx + 1}: ${item.category}"
-          data-dot-index="${idx}"
-        >
-          <span class="compare-dot-pip"></span>
-          <span class="compare-dot-label">${item.category}</span>
-        </button>
-      `
-      ).join('')}
+    <div class="compare-footer-cue" id="compare-footer-cue">
+      <span class="mono">← Swipe cards to compare all 5 categories →</span>
     </div>
   `;
 
   const viewport = document.getElementById('compare-viewport');
+  const slides = Array.from(viewport.querySelectorAll('.compare-slide'));
   const prevBtn = document.getElementById('compare-prev');
   const nextBtn = document.getElementById('compare-next');
   const counterEl = document.getElementById('compare-counter');
   const catEl = document.getElementById('compare-active-cat');
-  const dotsWrap = document.getElementById('compare-dots');
-  const dots = Array.from(dotsWrap.querySelectorAll('[data-dot-index]'));
+  const progressWrap = document.getElementById('compare-progress');
+  const segs = Array.from(progressWrap.querySelectorAll('[data-dot-index]'));
+  const footerCue = document.getElementById('compare-footer-cue');
 
   let activeIndex = 0;
 
@@ -135,30 +166,38 @@ export function initTurnkeyCarousel() {
     catEl.textContent = item.category;
     prevBtn.disabled = clamped === 0;
     nextBtn.disabled = clamped === COMPARISONS.length - 1;
-    dots.forEach((dot, i) => {
+    segs.forEach((seg, i) => {
       const isAct = i === clamped;
-      dot.classList.toggle('is-active', isAct);
-      dot.setAttribute('aria-selected', String(isAct));
+      seg.classList.toggle('is-active', isAct);
+      seg.classList.toggle('is-passed', i < clamped);
+      seg.setAttribute('aria-selected', String(isAct));
     });
+    if (footerCue && clamped > 0) {
+      footerCue.classList.add('is-swiped');
+    }
   }
 
   function goToSlide(index) {
     const clamped = Math.max(0, Math.min(COMPARISONS.length - 1, index));
-    const width = viewport.clientWidth || 1;
-    viewport.scrollTo({ left: clamped * width, behavior: 'smooth' });
+    const target = slides[clamped];
+    if (!target) return;
+    // Scroll slide into center cleanly without jumping page vertically
+    const targetLeft =
+      target.offsetLeft - (viewport.clientWidth - target.clientWidth) / 2;
+    viewport.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     updateUI(clamped);
   }
 
   prevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
   nextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
 
-  dotsWrap.addEventListener('click', (e) => {
+  progressWrap.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-dot-index]');
     if (!btn) return;
     goToSlide(Number(btn.dataset.dotIndex));
   });
 
-  // Sync indicator as user swipes or scrolls horizontally
+  // Sync active slide accurately using slide centers during native touch swipe
   let scrollRaf = null;
   viewport.addEventListener(
     'scroll',
@@ -166,15 +205,23 @@ export function initTurnkeyCarousel() {
       if (scrollRaf) return;
       scrollRaf = requestAnimationFrame(() => {
         scrollRaf = null;
-        const width = viewport.clientWidth || 1;
-        const idx = Math.round(viewport.scrollLeft / width);
-        if (idx !== activeIndex) updateUI(idx);
+        const center = viewport.scrollLeft + viewport.clientWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, i) => {
+          const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+          const dist = Math.abs(slideCenter - center);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = i;
+          }
+        });
+        if (closestIdx !== activeIndex) updateUI(closestIdx);
       });
     },
     { passive: true }
   );
 
-  // Keyboard arrow navigation when focused
   viewport.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
@@ -185,13 +232,13 @@ export function initTurnkeyCarousel() {
     }
   });
 
-  // Mouse drag-to-swipe support for desktop users
+  // Mouse drag-to-swipe for desktop browsers
   let isPointerDown = false;
   let startX = 0;
   let startScrollLeft = 0;
 
   viewport.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') return; // Native touch scroll-snap handles mobile smoothly
+    if (e.pointerType === 'touch') return;
     isPointerDown = true;
     startX = e.clientX;
     startScrollLeft = viewport.scrollLeft;
@@ -209,7 +256,7 @@ export function initTurnkeyCarousel() {
     isPointerDown = false;
     viewport.classList.remove('is-dragging');
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 40) {
+    if (Math.abs(dx) > 45) {
       goToSlide(activeIndex + (dx < 0 ? 1 : -1));
     } else {
       goToSlide(activeIndex);
