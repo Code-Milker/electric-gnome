@@ -2448,9 +2448,10 @@ input[type='range'] {
     font-size: 1.06rem;
   }
   .brand-region {
-    font-size: 0.58rem;
-    letter-spacing: 0.07em;
-    white-space: nowrap;
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    white-space: normal;
   }
   .hero-kicker {
     font-size: 0.7rem;
