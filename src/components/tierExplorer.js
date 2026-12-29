@@ -44,18 +44,19 @@ export function initTierExplorer({ onSelectForCalculator }) {
     const priceSubLabel = tier.priceSubDisplay || 'Off-Grid vs. UL-Certified Battery Track';
 
     stageEl.innerHTML = `
-      <div class="tier-media">
-        <img src="${tier.image}" alt="${tier.imageAlt}" loading="lazy" />
-        <div class="tier-media-caption">
-          <div class="tier-media-specs">
-            <span>${solarLabel} SOLAR</span>
-            <span>·</span>
-            <span>${batteryLabel} 48V STORAGE</span>
-            <span>·</span>
-            <span>${inverterLabel} INVERTER</span>
+      <div class="tier-media ${tier.isUltra ? 'is-ultra' : ''}">
+        <div class="tier-bubble-header">
+          <div class="tier-bubble-top">
+            <span class="mono tier-bubble-code">${tier.code}</span>
+            <div class="tier-bubble-specs">
+              <span class="spec-chip">${solarLabel} Solar</span>
+              <span class="spec-chip">${batteryLabel} 48V</span>
+              <span class="spec-chip">${inverterLabel} Inv</span>
+            </div>
           </div>
-          <p class="tier-media-note">${tier.installNote}</p>
+          <p class="tier-bubble-note">${tier.installNote}</p>
         </div>
+        <img src="${tier.image}" alt="${tier.imageAlt}" loading="lazy" />
       </div>
 
       <div class="tier-body">
