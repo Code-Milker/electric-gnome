@@ -201,9 +201,9 @@ export function initSavingsCalculator({ onSendToPlanner }) {
           <span class="val">${usd.format(r.baseCost)}</span>
         </li>
         <li>
-          <span>WI Focus on Energy cash rebate (2026 rate)</span>
+          <span>WI Focus on Energy rebate (2026)</span>
           <span class="val ${r.focusRebate > 0 ? 'is-credit' : ''}">${
-            r.focusRebate > 0 ? `−${usd.format(r.focusRebate)}` : '$0 (Off-grid / Phase 1)'
+            r.focusRebate > 0 ? `−${usd.format(r.focusRebate)}` : '$0 (Off-grid)'
           }</span>
         </li>
         <li>
@@ -237,7 +237,7 @@ export function initSavingsCalculator({ onSendToPlanner }) {
       </div>
 
       <button type="button" class="btn btn-primary" id="calc-to-planner-btn" style="width: 100%;">
-        Lock This Config Into Your Free SE WI Build Sheet →
+        Send Config to Build Planner →
       </button>
 
       <p class="calc-disclaimer">

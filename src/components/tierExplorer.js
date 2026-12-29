@@ -90,7 +90,7 @@ export function initTierExplorer({ onSelectForCalculator }) {
         <div class="tier-actions">
           <a href="#battery-tracks" class="btn btn-secondary-light btn-sm">Compare Battery Tracks</a>
           <button type="button" class="btn btn-primary btn-sm" id="tier-to-calc-btn" data-tier-id="${tier.id}">
-            Run ${tier.name} in Savings Calculator →
+            Estimate in Calculator →
           </button>
         </div>
       </div>
