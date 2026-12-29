@@ -46,15 +46,12 @@ export function initTierExplorer({ onSelectForCalculator }) {
     stageEl.innerHTML = `
       <div class="tier-media ${tier.isUltra ? 'is-ultra' : ''}">
         <div class="tier-bubble-header">
-          <div class="tier-bubble-top">
-            <span class="mono tier-bubble-code">${tier.code}</span>
-            <div class="tier-bubble-specs">
-              <span class="spec-chip">${solarLabel} Solar</span>
-              <span class="spec-chip">${batteryLabel} 48V</span>
-              <span class="spec-chip">${inverterLabel} Inv</span>
-            </div>
+          <div class="tier-bubble-specs">
+            <span class="spec-chip is-primary">${tier.isUltra ? '24+ kW → ???' : `${tier.solarKw} kW Solar`}</span>
+            <span class="spec-chip">${tier.isUltra ? '76.8+ kWh 48V' : `${tier.batteryKwh} kWh 48V`}</span>
+            <span class="spec-chip">${tier.isUltra ? '28+ kW Inv' : `${tier.inverterKw} kW Inv`}</span>
           </div>
-          <p class="tier-bubble-note">${tier.installNote}</p>
+          <p class="tier-bubble-note">${tier.bubbleNote || tier.installNote}</p>
         </div>
         <img src="${tier.image}" alt="${tier.imageAlt}" loading="lazy" />
       </div>

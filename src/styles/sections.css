@@ -506,6 +506,18 @@
   white-space: nowrap;
 }
 
+.spec-chip.is-primary {
+  background: var(--copper-500);
+  border-color: rgba(255, 202, 71, 0.55);
+  color: #fffdf9;
+}
+
+.tier-media.is-ultra .spec-chip.is-primary {
+  background: linear-gradient(135deg, #e23d2d, #c77b16);
+  color: #fffdf9;
+  border-color: var(--amber-300);
+}
+
 .tier-media.is-ultra .spec-chip {
   color: #8bf7b8;
   background: rgba(51, 209, 122, 0.14);
@@ -2281,31 +2293,37 @@ input[type='range'] {
     align-items: stretch;
   }
   .tier-media {
-    min-height: 325px;
+    min-height: 0;
+    padding-top: 52px;
+    background: linear-gradient(180deg, #091d13 0%, #0d2a1c 75px);
+  }
+  .tier-media::before {
+    top: 52px;
+    height: 22%;
   }
   .tier-media img {
-    aspect-ratio: 4 / 3.6;
-    object-position: center 74%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-position: center 65%;
   }
   .tier-bubble-header {
-    top: 0.6rem;
-    left: 0.6rem;
-    right: 0.6rem;
-    padding: 0.52rem 0.7rem;
+    top: 0.55rem;
+    left: 0.65rem;
+    right: 0.65rem;
+    padding: 0.48rem 0.68rem;
     border-radius: 13px;
+    gap: 0.24rem;
+  }
+  .tier-bubble-specs {
     gap: 0.28rem;
   }
-  .tier-bubble-code {
-    font-size: 0.6rem;
-    padding: 0.16rem 0.44rem;
-  }
   .spec-chip {
-    font-size: 0.62rem;
+    font-size: 0.61rem;
     padding: 0.14rem 0.38rem;
   }
   .tier-bubble-note {
-    font-size: 0.71rem;
-    line-height: 1.32;
+    font-size: 0.7rem;
+    line-height: 1.28;
   }
   .tier-head-row {
     flex-direction: column;
