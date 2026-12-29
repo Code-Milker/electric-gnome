@@ -1,0 +1,15 @@
+{
+  "name": "electric-gnome",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Electric Gnome — Modular Solar, Off-Grid EV Charging & Expandable Battery Systems for Southeast Wisconsin",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,81 @@
+/* Electric Gnome — Sylvan Techne Design Tokens */
+
+:root {
+  /* Palette — Deep Forest & Workshop Dark Surfaces */
+  --forest-950: #0a110d;
+  --forest-900: #0f1914;
+  --forest-850: #15231c;
+  --forest-800: #1c2e25;
+  --forest-700: #273e32;
+  --forest-600: #365444;
+
+  /* Palette — Warm Birch & Stone Editorial Surfaces */
+  --birch-50: #fbf9f4;
+  --birch-100: #f4efe4;
+  --birch-200: #eae2d2;
+  --birch-300: #d9ceba;
+  --birch-400: #bdb099;
+
+  /* Accents — Burnished Copper & Live Amber (Zero Purple) */
+  --copper-700: #9b4b0e;
+  --copper-600: #bd5e16;
+  --copper-500: #d67222;
+  --copper-400: #e8913a;
+  --amber-300: #f4b859;
+  --amber-100: #faecd4;
+
+  /* Secondary Accent — Spruce Charge Green */
+  --spruce-700: #1d5438;
+  --spruce-600: #286e4a;
+  --spruce-400: #59b885;
+  --spruce-300: #87d6aa;
+  --spruce-100: #e0f0e6;
+
+  /* Semantic Inks */
+  --ink-dark: #151e18;
+  --ink-dark-muted: #46544b;
+  --ink-dark-subtle: #66756b;
+  --ink-light: #f3efe6;
+  --ink-light-muted: #b5c2b9;
+  --ink-light-subtle: #87988d;
+
+  /* Semantic Borders & Elevation */
+  --border-light: rgba(21, 30, 24, 0.13);
+  --border-light-strong: rgba(21, 30, 24, 0.24);
+  --border-dark: rgba(243, 239, 230, 0.13);
+  --border-dark-strong: rgba(243, 239, 230, 0.24);
+
+  --shadow-sm: 0 2px 8px rgba(10, 17, 13, 0.06);
+  --shadow-md: 0 12px 32px rgba(10, 17, 13, 0.11);
+  --shadow-lg: 0 24px 56px rgba(10, 17, 13, 0.22);
+  --shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.42);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.89rem;
+  --text-base: 1.02rem;
+  --text-lg: 1.18rem;
+  --text-xl: clamp(1.3rem, 1.8vw, 1.55rem);
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-3xl: clamp(2.2rem, 4vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 5.4vw, 4.75rem);
+
+  /* Spacing & Layout */
+  --container-max: 1220px;
+  --container-narrow: 920px;
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 600ms;
+}

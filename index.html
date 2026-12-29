@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electric Gnome — Modular Solar, Off-Grid EV Charging &amp; Battery Systems | SE Wisconsin</title>
+    <meta
+      name="description"
+      content="Electric Gnome builds expandable modular solar, rolling dolly power generators, and off-grid EV charging setups across Southeast Wisconsin. Start small, keep 100% of your hardware, and scale to whole-home independence."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Electric Gnome Home">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#15231C" stroke="rgba(244,184,89,0.35)" stroke-width="1.5" />
+            <path d="M32 9L48 34H16L32 9Z" stroke="#E8913A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M32 18L40.5 31H23.5L32 18Z" stroke="#68C794" stroke-width="1.5" stroke-linejoin="round" opacity="0.85" />
+            <path d="M34 34L27.5 45.5H34L30.5 55L40.5 42.5H33.5L37.5 34" stroke="#F4B859" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Electric Gnome</span>
+            <span class="brand-region">SE Wisconsin · Modular Solar</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#packages">Modular Tiers</a></li>
+            <li><a href="#battery-tracks">Battery Tracks</a></li>
+            <li><a href="#why-modular">vs. Turnkey</a></li>
+            <li><a href="#wisconsin-reality">SE Wisconsin</a></li>
+            <li><a href="#calculator">Savings Calc</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#planner" class="btn btn-primary btn-sm">Plan Your Build</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img
+            src="/src/assets/images/hero-electric-gnomes.jpg"
+            alt="Electric Gnome artisans wiring copper-wound modular solar panels and stacked battery modules in a misty Wisconsin forest"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <canvas class="fractal-overlay" id="hero-fractal-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <div class="hero-kicker">Southeast Wisconsin · Craft-Built Modular Solar</div>
+            <h1>Start Small. Upgrade Everything. Own Your Power.</h1>
+            <p class="hero-sub">
+              Forget $50,000 all-or-nothing solar pitches. Electric Gnome builds open-standard 48V solar,
+              rolling dolly power stations, and off-grid EV chargers that snap seamlessly into whole-home
+              battery backup or We Energies grid-tie whenever your needs grow.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#packages" class="btn btn-primary" id="hero-cta-packages">Explore Modular Tiers</a>
+              <a href="#calculator" class="btn btn-secondary-dark" id="hero-cta-calc">Calculate SE WI Savings</a>
+            </div>
+          </div>
+
+          <aside class="hero-aside" aria-label="Modular Upgrade Ladder Overview">
+            <div class="hero-aside-title">The 100% Carry-Forward Ladder</div>
+            <ol class="hero-path-list">
+              <li>
+                <span class="step-code">01</span>
+                <div>
+                  <span class="step-name">Spark Cart (Dolly Generator)</span>
+                  <span class="step-note">Roll-out 5 kWh solar power · Unbolts into a wall rack later</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-code">02</span>
+                <div>
+                  <span class="step-name">Off-Grid EV Solar Setup</span>
+                  <span class="step-note">Direct solar-to-EV charging · Zero utility red tape</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-code">03</span>
+                <div>
+                  <span class="step-name">Homestead Critical Loads</span>
+                  <span class="step-note">Stack batteries + 12 kW hybrid inverter for storm autonomy</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-code">04</span>
+                <div>
+                  <span class="step-name">Sovereign Whole-Home</span>
+                  <span class="step-note">We Energies net metering + rebates, or cut the cord 100%</span>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+
+        <div class="container">
+          <div class="hero-spec-strip">
+            <div class="spec-item">
+              <span class="spec-value">48V Open Standard</span>
+              <span class="spec-label">Server-rack LiFePO4 · Zero vendor lock-in</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">UL 9540 or Off-Grid</span>
+              <span class="spec-label">Choose certified grid-ready or max kWh/$</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">Up to $2,400 Rebate</span>
+              <span class="spec-label">2026 WI Focus on Energy + 0% sales tax</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-value">7 SE WI Counties</span>
+              <span class="spec-label">Milwaukee · Waukesha · Racine · Kenosha+</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== MODULAR TIERS ===================== -->
+      <section class="section surface-birch" id="packages">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Modular System Lineup</span>
+            <h2>A package for every starting point—engineered so nothing ever goes obsolete.</h2>
+            <p class="section-lead">
+              Most solar companies force you to buy a massive roof array on Day 1. We build on a shared 48V
+              battery bus, standard MC4 solar strings, and stackable hybrid inverters so a rolling dolly
+              generator or off-grid EV charger becomes the literal foundation of your future whole-home system.
+            </p>
+          </div>
+
+          <div class="tier-tabs reveal" id="tier-tabs" role="tablist" aria-label="Modular Solar Tiers"></div>
+
+          <div class="tier-stage reveal" id="tier-stage" role="tabpanel" aria-live="polite"></div>
+
+          <div class="upgrade-strip reveal">
+            <div class="upgrade-strip-badge">Hardware Continuity Guarantee</div>
+            <div class="upgrade-chain">
+              <span><strong>Same 48V Batteries</strong></span>
+              <span class="upgrade-arrow">→</span>
+              <span><strong>Same Bifacial Panels</strong></span>
+              <span class="upgrade-arrow">→</span>
+              <span><strong>Parallel-Ready Inverters</strong></span>
+              <span class="upgrade-arrow">→</span>
+              <span>Only pay for the new blocks when you scale up.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== BATTERY CERTIFICATION TRACKS ===================== -->
+      <section class="section surface-forest" id="battery-tracks">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">The Fork in the Trail</span>
+            <h2>Certified for future grid-tie, or Non-Certified for maximum off-grid storage.</h2>
+            <p class="section-lead">
+              When you start with an off-grid EV setup or dolly generator, the smartest decision you make is
+              picking the right battery track up front. Same safe LiFePO4 chemistry—two distinct cost and
+              upgrade paths tailored to where you want to be in 3–5 years.
+            </p>
+          </div>
+
+          <div class="track-controls reveal" role="group" aria-label="Filter battery tracks">
+            <button type="button" class="track-btn is-active" data-track-filter="both" aria-pressed="true">
+              Compare Both Tracks
+            </button>
+            <button type="button" class="track-btn" data-track-filter="certified" aria-pressed="false">
+              I Plan to Go On-Grid Later
+            </button>
+            <button type="button" class="track-btn" data-track-filter="offgrid" aria-pressed="false">
+              I Plan to Stay 100% Off-Grid
+            </button>
+          </div>
+
+          <div class="track-grid reveal">
+            <article class="track-card" data-track="certified">
+              <div>
+                <span class="track-tag">Track A · On-Grid Upgrade Route</span>
+                <h3>UL-Certified Batteries</h3>
+                <p class="track-desc">
+                  Built to UL 9540, UL 9540A, and UL 1973 standards. Start off-grid today (powering your EV or
+                  shop with zero utility wait), knowing every single battery pack already satisfies Wisconsin
+                  residential code and We Energies interconnection rules whenever you tie into your main panel.
+                </p>
+
+                <div class="track-metrics" style="margin-top: 1.35rem;">
+                  <div>
+                    <span class="track-metric-val">~$360–$410 / kWh</span>
+                    <span class="track-metric-lbl">Installed modular battery bank</span>
+                  </div>
+                  <div>
+                    <span class="track-metric-val">UL 9540 Listed</span>
+                    <span class="track-metric-lbl">Permit &amp; utility interconnect ready</span>
+                  </div>
+                </div>
+
+                <ul class="track-points" style="margin-top: 1.35rem;">
+                  <li>Zero battery replacement needed when upgrading to We Energies net metering</li>
+                  <li>Unlocks Wisconsin Focus on Energy cash rebates ($600/kW up to $2,400) on grid-tied upgrades</li>
+                  <li>Closed-loop BMS comms with UL 1741 SA / IEEE 1547 hybrid inverters</li>
+                  <li>Full residential code compliance (IRC / NFPA 855) &amp; homeowner insurance friendly</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-choose-track="certified"
+                id="btn-choose-certified"
+              >
+                Price My Build With UL-Certified Batteries →
+              </button>
+            </article>
+
+            <article class="track-card" data-track="offgrid">
+              <div>
+                <span class="track-tag">Track B · Full Off-Grid Value Route</span>
+                <h3>Non-Certified Off-Grid Batteries</h3>
+                <p class="track-desc">
+                  Never plan to sell power back to We Energies? Skip the steep utility-listing markup and put
+                  that money directly into 30–40% more kilowatt-hours of Grade-A prismatic LiFePO4 storage—ideal
+                  for dedicated EV carports, dolly generators, detached barns, workshops, and independent homesteads.
+                </p>
+
+                <div class="track-metrics" style="margin-top: 1.35rem;">
+                  <div>
+                    <span class="track-metric-val">~$230–$275 / kWh</span>
+                    <span class="track-metric-lbl">30–40% more storage per dollar</span>
+                  </div>
+                  <div>
+                    <span class="track-metric-val">100% Off-Grid</span>
+                    <span class="track-metric-lbl">Zero utility meters or fees</span>
+                  </div>
+                </div>
+
+                <ul class="track-points" style="margin-top: 1.35rem;">
+                  <li>Same thermally stable Grade-A LiFePO4 cell chemistry &amp; active BMS protection</li>
+                  <li>Maximum winter autonomy for multi-day cloudy stretches in Wisconsin</li>
+                  <li>Available with internal self-heating pads for unheated garages &amp; outbuildings</li>
+                  <li>Expandable indefinitely—stack 5.12 kWh or 15 kWh off-grid modules whenever you add loads</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-secondary-dark"
+                data-choose-track="offgrid"
+                id="btn-choose-offgrid"
+              >
+                Price My Build With Off-Grid Value Batteries →
+              </button>
+            </article>
+          </div>
+
+          <div class="track-footnote reveal">
+            <div>
+              <strong>Not sure which route fits your property?</strong> Your solar panels, racking, copper
+              conduit, and inverter architecture are shared across both tracks—during your site walk, we map
+              your 5-year plan so you never pay twice for storage.
+            </div>
+            <a href="#planner" class="btn btn-secondary-dark btn-sm">Ask the Gnomes</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== WHY MODULAR BEATS TURNKEY ===================== -->
+      <section class="section surface-stone" id="why-modular">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">The Modular Advantage</span>
+            <h2>Why modular battery-inverters crush today’s “turnkey” solar quotes.</h2>
+            <p class="section-lead">
+              The traditional turnkey solar model is built around door-to-door commissions, 30% financing
+              dealer fees, and closed proprietary hardware. A modular hybrid architecture puts the craft—and
+              the savings—back in your hands.
+            </p>
+          </div>
+
+          <div class="comparison-wrap reveal">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>What Matters</th>
+                  <th>Traditional “Turnkey” Solar Quote</th>
+                  <th class="col-gnome">Electric Gnome Modular Architecture</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-dim" data-label="Category">Entry Cost &amp; Financing</td>
+                  <td class="col-turnkey" data-label="Traditional Turnkey">
+                    $38,000–$65,000 all-or-nothing quotes often padded with 25–35% hidden loan “dealer fees” or
+                    25-year leases that complicate selling your home.
+                  </td>
+                  <td class="col-gnome" data-label="Electric Gnome Modular">
+                    Start at $3,250 (Spark Cart) or $9,400 (EV Solar) with transparent line-item equipment +
+                    local labor pricing. Expand on your own cash-flow timeline.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="col-dim" data-label="Category">Blackout &amp; Storm Power</td>
+                  <td class="col-turnkey" data-label="Traditional Turnkey">
+                    Standard grid-tied string/microinverter installs <em>shut off completely</em> during a power
+                    outage unless you add a $14,000+ proprietary battery wall.
+                  </td>
+                  <td class="col-gnome" data-label="Electric Gnome Modular">
+                    Battery-native from Day 1. Every hybrid inverter manages solar + 48V LiFePO4 storage natively
+                    with sub-10ms switchover during Wisconsin storms.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="col-dim" data-label="Category">Adding Capacity Later</td>
+                  <td class="col-turnkey" data-label="Traditional Turnkey">
+                    Painful and expensive. Proprietary microinverters and locked cloud ecosystems often require
+                    separate sub-systems or full inverter swaps when you buy an EV or heat pump.
+                  </td>
+                  <td class="col-gnome" data-label="Electric Gnome Modular">
+                    Open 48V busbar + standard MC4 solar inputs. Slide another 5.12 kWh battery into the rack or
+                    tie in another ground/carport solar string in an afternoon.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="col-dim" data-label="Category">Long-Term Serviceability</td>
+                  <td class="col-turnkey" data-label="Traditional Turnkey">
+                    If the national sales company folds or stops supporting a proprietary battery model, you are
+                    stuck with orphaned hardware on your wall.
+                  </td>
+                  <td class="col-gnome" data-label="Electric Gnome Modular">
+                    Standardized, field-serviceable inverters, breakers, and rack batteries. Any single module
+                    can be swapped cleanly in 15 minutes without touching the rest of the array.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="col-dim" data-label="Category">Speed to Power</td>
+                  <td class="col-turnkey" data-label="Traditional Turnkey">
+                    3 to 6 months waiting on utility engineering reviews and interconnection approvals before a
+                    single watt flows.
+                  </td>
+                  <td class="col-gnome" data-label="Electric Gnome Modular">
+                    Off-grid dolly and EV solar tiers generate and charge immediately—no utility permission queue
+                    holding your panels hostage.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="turnkey-takeaways reveal">
+            <div class="takeaway-item">
+              <span class="takeaway-num">01 / ZERO DEALER FEES</span>
+              <h3>Pay for copper, silicon &amp; skill—not ad budgets.</h3>
+              <p>
+                National turnkey installers routinely spend 30–40% of your quote on lead aggregators, door-knocking
+                commissions, and loan buydowns. We put that margin directly into heavier-duty batteries and clean
+                local craftsmanship.
+              </p>
+            </div>
+            <div class="takeaway-item">
+              <span class="takeaway-num">02 / RIGHT-SIZED TODAY</span>
+              <h3>Don’t guess your 2035 load in 2026.</h3>
+              <p>
+                Planning to get an EV next year, a heat pump in three years, and a workshop later? With modular
+                hybrid inverters, you size for today’s budget and bolt on capacity right when each new load arrives.
+              </p>
+            </div>
+            <div class="takeaway-item">
+              <span class="takeaway-num">03 / TRUE OWNERSHIP</span>
+              <h3>No cloud kill-switches or walled gardens.</h3>
+              <p>
+                Monitor everything locally or via open telemetry—your inverter and batteries keep running even if
+                the internet goes down or a vendor changes their terms of service.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TECHNE FRACTAL INTERLUDE ===================== -->
+      <section class="techne-banner" aria-label="Electric Gnome Craft Philosophy">
+        <div class="techne-banner-bg" aria-hidden="true">
+          <img
+            src="/src/assets/images/fractal-gnome-woodland.jpg"
+            alt="Electric Gnome artisan calibrating a copper toroidal hybrid inverter surrounded by golden fractal energy in a Wisconsin cedar forest"
+            loading="lazy"
+          />
+          <div class="techne-banner-scrim"></div>
+        </div>
+
+        <div class="container">
+          <div class="techne-banner-content reveal">
+            <span class="eyebrow">Techne · Craft Meets Voltage</span>
+            <h2>Built like a heirloom machine, scaled like a living forest.</h2>
+            <p>
+              Nature doesn’t pour a rigid monolith and pray it never needs to grow—it builds in self-similar,
+              resilient modules that branch as sunlight and demand increase. That is how we wire Southeast
+              Wisconsin: clean copper busbars, serviceable racks, cold-climate engineering, and quiet pride in
+              every crimped lug.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SE WISCONSIN REALITY ===================== -->
+      <section class="section surface-birch" id="wisconsin-reality">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Why Southeast Wisconsin · Why Now</span>
+            <h2>Compute demand is spiking, utility rates are climbing, and Wisconsin rebates are open.</h2>
+            <p class="section-lead">
+              Generating and storing your own power in Southeast Wisconsin isn’t a niche hobby anymore—it’s the
+              cleanest financial hedge against hyperscale AI power demand, annual rate hikes, and fossil fuel
+              volatility.
+            </p>
+          </div>
+
+          <div class="wi-grid reveal">
+            <article class="wi-card">
+              <div>
+                <div class="wi-stat-row">
+                  <span class="wi-stat">+40% Demand</span>
+                  <span class="wi-stat-tag">AI &amp; Compute Surge</span>
+                </div>
+                <h3 style="margin-top: 1rem;">Hyperscale AI data centers are reshaping the SE WI grid</h3>
+                <p style="margin-top: 0.7rem;">
+                  Massive AI compute campuses across Mount Pleasant, Port Washington, and the I-94 corridor are
+                  driving an unprecedented load wave. The Wisconsin Public Service Commission projects statewide
+                  peak demand jumping roughly <strong>40% by 2032</strong> alongside WEC Energy Group’s record
+                  <strong>$37.5 billion</strong> generation and transmission buildout. Own your own local
+                  generation before the grid gets tighter.
+                </p>
+              </div>
+            </article>
+
+            <article class="wi-card">
+              <div>
+                <div class="wi-stat-row">
+                  <span class="wi-stat">19.3¢ → 30.1¢</span>
+                  <span class="wi-stat-tag">We Energies Rates</span>
+                </div>
+                <h3 style="margin-top: 1rem;">Six straight years of climbing residential electricity bills</h3>
+                <p style="margin-top: 0.7rem;">
+                  We Energies standard residential rates (Rg-1) climbed from 16.6¢/kWh in 2023 to
+                  <strong>19.34¢/kWh in 2026</strong>—with <strong>20.5¢/kWh approved for 2027</strong>—and
+                  Time-of-Use (Rg-2) weekday on-peak hits <strong>30.08¢/kWh</strong>. A modular battery lets you
+                  charge from sunshine and dodge peak rates entirely.
+                </p>
+                <div class="wi-rate-bars" aria-label="We Energies residential rate progression">
+                  <div class="rate-bar-row">
+                    <span>2023 Rg-1</span>
+                    <div class="rate-bar-track"><div class="rate-bar-fill" style="width: 55%;"></div></div>
+                    <span>16.6¢</span>
+                  </div>
+                  <div class="rate-bar-row">
+                    <span>2026 Rg-1</span>
+                    <div class="rate-bar-track"><div class="rate-bar-fill" style="width: 64%;"></div></div>
+                    <span>19.3¢</span>
+                  </div>
+                  <div class="rate-bar-row">
+                    <span>2027 Appr.</span>
+                    <div class="rate-bar-track"><div class="rate-bar-fill" style="width: 68%;"></div></div>
+                    <span>20.5¢</span>
+                  </div>
+                  <div class="rate-bar-row">
+                    <span>TOU Peak</span>
+                    <div class="rate-bar-track"><div class="rate-bar-fill is-peak" style="width: 100%;"></div></div>
+                    <span>30.1¢</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="wi-card">
+              <div>
+                <div class="wi-stat-row">
+                  <span class="wi-stat">$600 / kW</span>
+                  <span class="wi-stat-tag">WI Incentives</span>
+                </div>
+                <h3 style="margin-top: 1rem;">We Energies / Focus on Energy cash rebates &amp; tax breaks</h3>
+                <p style="margin-top: 0.7rem;">
+                  Wisconsin’s <strong>Focus on Energy</strong> program (funded through We Energies and
+                  participating utilities) jumped to <strong>$600 per kW—up to $2,400 cash back</strong>—for
+                  qualified residential grid-tied solar installations. Stack that with Wisconsin’s
+                  <strong>100% sales tax exemption</strong> on solar equipment and <strong>100% property tax
+                  exemption</strong> on added home value. (We handle your pre-install reservation so you don’t
+                  miss a dollar.)
+                </p>
+              </div>
+            </article>
+
+            <article class="wi-card">
+              <div>
+                <div class="wi-stat-row">
+                  <span class="wi-stat">0 Gal / Yr</span>
+                  <span class="wi-stat-tag">Ditch Gas &amp; Oil</span>
+                </div>
+                <h3 style="margin-top: 1rem;">Step off gasoline, propane, and heating oil—mostly or all the way</h3>
+                <p style="margin-top: 0.7rem;">
+                  An off-grid 4.4 kW EV Solar Setup generates enough local energy to drive
+                  <strong>14,000+ miles a year on Wisconsin sunshine</strong>—wiping out gas station trips and
+                  loud gas generators immediately. Expand modularly into cold-climate heat pumps and induction
+                  cooking to cut propane, fuel oil, and natural gas reliance as far as you want to go.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== INTERACTIVE CALCULATOR ===================== -->
+      <section class="section surface-forest" id="calculator">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">SE Wisconsin Modular Estimator</span>
+            <h2>Run your real We Energies, EV fuel &amp; modular upgrade numbers.</h2>
+            <p class="section-lead">
+              Pick a starting tier, flip between UL-Certified and Off-Grid Value batteries, and dial in your
+              monthly electric bill and driving miles to see transparent equipment cost, rebates, and 10-year
+              savings.
+            </p>
+          </div>
+
+          <div class="calc-layout reveal">
+            <div class="calc-controls">
+              <div class="calc-group">
+                <div class="calc-group-title">
+                  <span>1. Choose Your Starting Package</span>
+                </div>
+                <div class="calc-pill-group" id="calc-tier-group"></div>
+              </div>
+
+              <div class="calc-group">
+                <div class="calc-group-title">
+                  <span>2. Choose Your Battery Track</span>
+                </div>
+                <div class="calc-pill-group" id="calc-track-group"></div>
+              </div>
+
+              <div class="calc-group">
+                <label for="calc-bill">
+                  <span>3. Current Monthly We Energies Electric Bill</span>
+                  <span class="calc-readout" id="calc-bill-readout">$185 / mo</span>
+                </label>
+                <input type="range" id="calc-bill" min="60" max="500" step="5" value="185" />
+                <div class="range-scale">
+                  <span>$60/mo</span>
+                  <span>Avg SE WI ~$150</span>
+                  <span>$500/mo</span>
+                </div>
+              </div>
+
+              <div class="calc-group">
+                <label for="calc-miles">
+                  <span>4. Weekly Driving Miles (EV Solar Charging)</span>
+                  <span class="calc-readout" id="calc-miles-readout">220 mi / wk</span>
+                </label>
+                <input type="range" id="calc-miles" min="0" max="600" step="10" value="220" />
+                <div class="range-scale">
+                  <span>0 mi (No EV yet)</span>
+                  <span>250 mi/wk</span>
+                  <span>600 mi/wk</span>
+                </div>
+              </div>
+
+              <label class="calc-check" for="calc-replace-gas">
+                <input type="checkbox" id="calc-replace-gas" checked />
+                <span class="calc-check-text">
+                  <strong>Compare EV charging against gasoline ($3.25/gal @ 27 MPG)</strong>
+                  <span>Uncheck if you already drive an EV charged on We Energies grid rates.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="calc-results" id="calc-results" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SERVICE AREA & BUILD PLANNER ===================== -->
+      <section class="section surface-birch" id="planner">
+        <div class="container">
+          <div class="planner-grid">
+            <div class="reveal">
+              <span class="eyebrow">Summon the Gnomes</span>
+              <h2>Build your Southeast Wisconsin modular solar roadmap.</h2>
+              <p class="section-lead">
+                No pushy kitchen-table closers, no fake “today-only” discounts. Tell us where you want to start
+                and where you might grow in five years—we’ll sketch a transparent modular spec sheet and site
+                walk plan.
+              </p>
+
+              <div class="county-list" aria-label="Southeast Wisconsin Service Area">
+                <span class="county-chip">Milwaukee</span>
+                <span class="county-chip">Waukesha</span>
+                <span class="county-chip">Racine</span>
+                <span class="county-chip">Kenosha</span>
+                <span class="county-chip">Ozaukee</span>
+                <span class="county-chip">Washington</span>
+                <span class="county-chip">Walworth</span>
+              </div>
+
+              <ul class="planner-notes">
+                <li><strong>Line-item transparency:</strong> Hardware cost, racking, and SE WI labor itemized clearly.</li>
+                <li><strong>Upgrade blueprint included:</strong> Every quote diagrams how Phase 1 bolts into Phase 2 &amp; 3.</li>
+                <li><strong>Rebate &amp; code guidance:</strong> Focus on Energy pre-install reservation &amp; We Energies interconnection handled on Certified builds.</li>
+              </ul>
+            </div>
+
+            <form class="planner-form reveal" id="planner-form">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="planner-name">Your Name</label>
+                  <input type="text" id="planner-name" name="name" placeholder="Alex Kowalski" required />
+                </div>
+                <div class="field">
+                  <label for="planner-contact">Email or Phone</label>
+                  <input type="text" id="planner-contact" name="contact" placeholder="alex@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="planner-county">SE Wisconsin County</label>
+                  <select id="planner-county" name="county"></select>
+                </div>
+                <div class="field">
+                  <label for="planner-tier">Starting Package</label>
+                  <select id="planner-tier" name="tier"></select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="planner-track">Battery Track Preference</label>
+                  <select id="planner-track" name="track">
+                    <option value="certified">UL-Certified (Grid-Ready)</option>
+                    <option value="offgrid">Off-Grid Value (Non-Cert)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="planner-goal">3–5 Year Upgrade Goal</label>
+                  <select id="planner-goal" name="goal">
+                    <option value="EV solar now, home loads later">EV solar now, home loads later</option>
+                    <option value="Dolly cart now, full solar later">Dolly cart now, full solar later</option>
+                    <option value="100% off-grid independence">100% off-grid independence</option>
+                    <option value="Whole-home We Energies hybrid">Whole-home We Energies hybrid</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="planner-notes">Property Details (Roof, Ground Mount, Carport, EV Model, Outbuilding)</label>
+                <textarea
+                  id="planner-notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="e.g., Detached 2-car garage in Waukesha, driving an EV 250 mi/wk, want off-grid EV charging first with room to expand..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="planner-submit-btn">
+                Generate My Modular Build Sheet
+              </button>
+
+              <div class="form-summary-output" id="planner-output" aria-live="polite">
+                <div class="mono" style="font-size: 0.76rem; color: var(--spruce-300); text-transform: uppercase; letter-spacing: 0.08em;">
+                  Build Sheet Ready · Local Preview Mode
+                </div>
+                <pre id="planner-output-pre"></pre>
+                <button type="button" class="btn btn-secondary-dark btn-sm" id="planner-copy-btn">
+                  Copy Build Sheet to Clipboard
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#top" class="brand" style="margin-bottom: 0.9rem;">
+              <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect width="64" height="64" rx="14" fill="#15231C" stroke="rgba(244,184,89,0.35)" stroke-width="1.5" />
+                <path d="M32 9L48 34H16L32 9Z" stroke="#E8913A" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M32 18L40.5 31H23.5L32 18Z" stroke="#68C794" stroke-width="1.5" stroke-linejoin="round" opacity="0.85" />
+                <path d="M34 34L27.5 45.5H34L30.5 55L40.5 42.5H33.5L37.5 34" stroke="#F4B859" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="brand-text">
+                <span class="brand-name">Electric Gnome</span>
+                <span class="brand-region">SE Wisconsin · Modular Solar</span>
+              </span>
+            </a>
+            <p style="font-size: 0.9rem; max-width: 38ch; line-height: 1.6;">
+              Open-standard modular solar, rolling dolly power generators, and expandable 48V battery systems
+              crafted for Southeast Wisconsin homes, garages, and EVs.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Modular Lineup</h4>
+            <ul>
+              <li><a href="#packages">Tier 01 · The Spark Cart (Dolly Generator)</a></li>
+              <li><a href="#packages">Tier 02 · The Woodland Charger (EV Solar)</a></li>
+              <li><a href="#packages">Tier 03 · The Homestead Core</a></li>
+              <li><a href="#packages">Tier 04 · The Sovereign Grid</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>SE Wisconsin Resources</h4>
+            <ul>
+              <li><a href="#battery-tracks">UL 9540 vs. Off-Grid Batteries</a></li>
+              <li><a href="#why-modular">Modular vs. Turnkey Solar</a></li>
+              <li><a href="#wisconsin-reality">We Energies Rates &amp; Focus on Energy</a></li>
+              <li><a href="#calculator">Interactive Savings Calculator</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Electric Gnome · Southeast Wisconsin Modular Solar</span>
+          <span>Utility rates &amp; Focus on Energy rebate figures reflect 2026 Wisconsin schedules and are subject to program terms.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
